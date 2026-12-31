@@ -1,67 +1,100 @@
-// Deep Core Tech — Pixel-Art Virtual AI Agent Office (connected to Boveda-Agentes projects)
+// Deep Core Tech — Full Ecosystem Pixel-Art Virtual AI Agent Office (9 Rooms · 6 Agents)
 const canvas = document.getElementById('officeCanvas');
 const ctx = canvas.getContext('2d');
 
 const ROOMS = [
+  // Row 1 (Core Platforms)
   {
-    id: 'recepcion',
-    name: 'Recepción Deep Core',
-    x: 40, y: 40, w: 310, h: 225,
-    floor: '#e8ecf4', tile: '#dce2ee', accent: '#2563eb',
+    id: 'eduia360',
+    name: 'Ecosistema EduIA 360',
+    x: 40, y: 34, w: 310, h: 190,
+    floor: '#e8f0fe', tile: '#dae6fc', accent: '#2563eb',
     url: 'https://deepcore.mx',
-    note: '[[protocolo]]',
-    desc: 'Centro de control y protocolo único. Regla activa: un escritor por archivo y cero secretos en la bóveda.',
-    desk: { x: 110, y: 120, w: 120, h: 42 },
+    note: '[[Ecosistema EduIA 360]]',
+    desc: 'Diagnóstico Inteligente, 3DLab, WebAR, OpenUltron, Twenty CRM y n8n activos en Docker.',
+    desk: { x: 120, y: 98, w: 130, h: 40 },
   },
+  {
+    id: 'jarvis',
+    name: 'JARVIS & AIOS 360',
+    x: 385, y: 34, w: 310, h: 190,
+    floor: '#f1ebfe', tile: '#e4d9fc', accent: '#7c3aed',
+    url: 'https://deepcore.mx',
+    note: '[[JARVIS y AIOS 360]]',
+    desc: 'Asistente JARVIS, AIOS 360, integración n8n/chat y contrato de interoperabilidad con Hermes.',
+    desk: { x: 470, y: 98, w: 130, h: 40 },
+  },
+  {
+    id: 'prospector',
+    name: 'CRM Prospector Plus',
+    x: 730, y: 34, w: 310, h: 190,
+    floor: '#fef3e6', tile: '#fce6cc', accent: '#ea580c',
+    url: 'https://deepcore.mx',
+    note: '[[CRM Prospector Plus]]',
+    desc: 'Agente prospección plus, demos sectoriales (EduIA 360, ETECME) y CRM Twenty en Docker.',
+    desk: { x: 815, y: 98, w: 130, h: 40 },
+  },
+  // Row 2 (Flagship Web & Identity)
   {
     id: 'mipyme',
     name: 'Demo MiPyME & Studio',
-    x: 385, y: 40, w: 310, h: 225,
-    floor: '#e6f4f7', tile: '#d6ebf0', accent: '#06b6d4',
+    x: 40, y: 285, w: 310, h: 190,
+    floor: '#e6f6fa', tile: '#d4eef5', accent: '#06b6d4',
     url: '../studio/',
     note: '[[Deep Core Tech Demo MiPyME]]',
     desc: 'Landing interactiva con 4 categorías, 8 integraciones de México, WhatsApp por cliente y Studio en vivo.',
-    desk: { x: 470, y: 125, w: 135, h: 44 },
+    desk: { x: 120, y: 349, w: 130, h: 40 },
   },
   {
     id: 'avatar3d',
     name: 'Avatar Bot 3D Lab',
-    x: 730, y: 40, w: 310, h: 225,
+    x: 385, y: 285, w: 310, h: 190,
     floor: '#efeafa', tile: '#e3dbf7', accent: '#8b5cf6',
     url: '../3d-hero/',
     note: '[[Deep Core Tech Avatar Bot 3D]]',
-    desc: 'Hero 3D reactivo al cursor con clips 1080p video1.mp4 (derecha) y video2.mp4 (izquierda).',
-    desk: { x: 815, y: 125, w: 135, h: 44 },
+    desc: 'Hero 3D reactivo al cursor para deepcore.mx con video1.mp4 (derecha) y video2.mp4 (izquierda) en 1080p.',
+    desk: { x: 470, y: 349, w: 130, h: 40 },
   },
+  {
+    id: 'identity',
+    name: 'Digital Identity 360',
+    x: 730, y: 285, w: 310, h: 190,
+    floor: '#e8f5f5', tile: '#d6ebeb', accent: '#0d9488',
+    url: 'https://deepcore.mx',
+    note: '[[Digital Identity 360]]',
+    desc: 'Identidad y Tarjeta Digital 360 respaldada por Supabase local (auth, storage y PostgreSQL).',
+    desk: { x: 815, y: 349, w: 130, h: 40 },
+  },
+  // Row 3 (Clients, Ads & Knowledge)
   {
     id: 'desafio',
     name: 'Instituto Desafío (Vocero)',
-    x: 40, y: 395, w: 310, h: 225,
+    x: 40, y: 536, w: 310, h: 190,
     floor: '#e7f6ee', tile: '#d4eedf', accent: '#16a34a',
     url: '../instituto-desafio/',
     note: '[[Instituto Desafio Vocero]]',
     desc: 'Sistema de Admisiones por WhatsApp con IA humanista, Kanban de 5 etapas y control humano total.',
-    desk: { x: 115, y: 475, w: 135, h: 44 },
+    desk: { x: 120, y: 600, w: 130, h: 40 },
   },
   {
     id: 'metaads',
     name: 'Fábrica Meta Ads',
-    x: 385, y: 395, w: 310, h: 225,
+    x: 385, y: 536, w: 310, h: 190,
     floor: '#fdf3e3', tile: '#f8e6c9', accent: '#f59e0b',
     url: '../meta-ads-factory/',
     note: '[[Fabrica Meta Ads]]',
     desc: 'Lote piloto de 3 anuncios A/B (16:9 y 9:16 con voz dipcór tec) y dashboard CSV con semáforo.',
-    desk: { x: 470, y: 475, w: 135, h: 44 },
+    desk: { x: 470, y: 600, w: 130, h: 40 },
   },
   {
     id: 'lounge',
-    name: 'Lounge & Café',
-    x: 730, y: 395, w: 310, h: 225,
+    name: 'Ebook Pro & Lounge',
+    x: 730, y: 536, w: 310, h: 190,
     floor: '#efe6dc', tile: '#e3d5c6', accent: '#ec4899',
     url: '../',
-    note: '[[2026-12-31-antigravity]]',
-    desc: 'Zona de descanso para agentes cuando terminan sus tareas o esperan tu siguiente instrucción.',
-    desk: { x: 810, y: 485, w: 110, h: 52 },
+    note: '[[Ebook Pro e IA en tu Bolsillo]]',
+    desc: 'IA en tu Bolsillo, Ebook Pro, Cursos-Talleres, Clientes Verticales y zona de café para agentes.',
+    desk: { x: 825, y: 608, w: 112, h: 46 },
   },
 ];
 
@@ -73,10 +106,9 @@ const AGENTS = [
     color: '#8b5cf6',
     badge: 'A',
     homeRoom: 'mipyme',
-    x: 535, y: 192, tx: 535, ty: 192,
-    tasks: ['Editando studio/app.js', 'Desplegando GitHub Pages', 'Verificando 3d-hero/'],
+    x: 185, y: 413, tx: 185, ty: 413,
+    tasks: ['Editando studio/app.js', 'Desplegando GitHub Pages', 'Revisando 3d-hero/'],
     taskIdx: 0,
-    working: true,
   },
   {
     id: 'hermes',
@@ -85,10 +117,31 @@ const AGENTS = [
     color: '#f59e0b',
     badge: 'H',
     homeRoom: 'avatar3d',
-    x: 880, y: 192, tx: 880, ty: 192,
-    tasks: ['Escribiendo relevo-hermes.md', 'Leyendo protocolo.md', 'Revisando flujo n8n'],
+    x: 535, y: 413, tx: 535, ty: 413,
+    tasks: ['Escribiendo relevo-hermes.md', 'Leyendo protocolo.md', 'Sincronizando bóveda'],
     taskIdx: 0,
-    working: true,
+  },
+  {
+    id: 'jarvis',
+    name: 'JARVIS',
+    role: 'AIOS 360 · n8n',
+    color: '#7c3aed',
+    badge: 'J',
+    homeRoom: 'jarvis',
+    x: 535, y: 162, tx: 535, ty: 162,
+    tasks: ['Orquestando AIOS 360', 'Conectando flujos n8n', 'Revisando contrato MCP'],
+    taskIdx: 0,
+  },
+  {
+    id: 'prospector',
+    name: 'Prospector',
+    role: 'CRM Plus · Twenty',
+    color: '#ea580c',
+    badge: 'P',
+    homeRoom: 'prospector',
+    x: 880, y: 162, tx: 880, ty: 162,
+    tasks: ['Prospectando MiPyMEs', 'Actualizando Twenty CRM', 'Preparando demo ETECME'],
+    taskIdx: 0,
   },
   {
     id: 'vocero',
@@ -97,31 +150,28 @@ const AGENTS = [
     color: '#16a34a',
     badge: 'V',
     homeRoom: 'desafio',
-    x: 180, y: 542, tx: 180, ty: 542,
+    x: 185, y: 664, tx: 185, ty: 664,
     tasks: ['Calificando aspirante', 'Escalando duda de beca', 'Agendando sesión'],
     taskIdx: 0,
-    working: true,
   },
   {
-    id: 'meta',
-    name: 'Meta Ads Bot',
-    role: 'Campañas · Reels',
-    color: '#06b6d4',
-    badge: 'M',
-    homeRoom: 'metaads',
-    x: 535, y: 542, tx: 535, ty: 542,
-    tasks: ['Optimizando AD-02', 'Auditando CSV seguro', 'Calculando CPL WA'],
+    id: 'eduia',
+    name: 'EduIA 360',
+    role: 'Ebook Pro · Cursos',
+    color: '#2563eb',
+    badge: 'E',
+    homeRoom: 'eduia360',
+    x: 185, y: 162, tx: 185, ty: 162,
+    tasks: ['Actualizando Diagnóstico', 'Publicando IA en Bolsillo', 'Revisando 3DLab'],
     taskIdx: 0,
-    working: true,
   },
 ];
 
-let selectedRoom = ROOMS[1];
+let selectedRoom = ROOMS[0];
 let selectedAgentId = 'antigravity';
 let coffeeMode = false;
 let t = 0;
 
-// Inspector DOM
 const insTitle = document.getElementById('insTitle');
 const insDesc = document.getElementById('insDesc');
 const insLink = document.getElementById('insLink');
@@ -147,7 +197,7 @@ function renderSidebar() {
 
   agentList.innerHTML = filtered
     .map((a) => {
-      const statusText = coffeeMode ? 'Tomando café en Lounge' : a.tasks[a.taskIdx];
+      const statusText = coffeeMode ? 'Pausa en Ebook & Lounge' : a.tasks[a.taskIdx];
       return `
         <button type="button" class="agent-card ${selectedAgentId === a.id ? 'is-selected' : ''}" data-ag="${a.id}">
           <span class="ag-avatar" style="background:${a.color}">${a.badge}</span>
@@ -174,7 +224,6 @@ function renderSidebar() {
   statWorking.textContent = coffeeMode ? '0' : String(AGENTS.length);
 }
 
-// Mode controls
 const workModeBtn = document.getElementById('workModeBtn');
 const coffeeBtn = document.getElementById('coffeeBtn');
 
@@ -187,7 +236,7 @@ workModeBtn.addEventListener('click', () => {
     a.tx = r.desk.x + r.desk.w / 2;
     a.ty = r.desk.y + r.desk.h + 24;
   });
-  liveLog.textContent = '● Todos los agentes en sus salas';
+  liveLog.textContent = '● 6 agentes activos en 9 salas';
   renderSidebar();
 });
 
@@ -196,15 +245,10 @@ coffeeBtn.addEventListener('click', () => {
   coffeeBtn.classList.add('is-active');
   workModeBtn.classList.remove('is-active');
   const spots = [
-    { x: 785, y: 465 },
-    { x: 845, y: 455 },
-    { x: 935, y: 470 },
-    { x: 880, y: 575 },
+    { x: 785, y: 590 }, { x: 865, y: 582 }, { x: 950, y: 592 },
+    { x: 790, y: 690 }, { x: 880, y: 692 }, { x: 965, y: 688 },
   ];
-  AGENTS.forEach((a, i) => {
-    a.tx = spots[i].x;
-    a.ty = spots[i].y;
-  });
+  AGENTS.forEach((a, i) => { a.tx = spots[i].x; a.ty = spots[i].y; });
   selectRoom(ROOMS.find((r) => r.id === 'lounge'));
   liveLog.textContent = '☕ Pausa de café en Lounge';
   renderSidebar();
@@ -212,7 +256,6 @@ coffeeBtn.addEventListener('click', () => {
 
 searchInput.addEventListener('input', renderSidebar);
 
-// Click room on canvas
 canvas.addEventListener('click', (e) => {
   const rect = canvas.getBoundingClientRect();
   const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
@@ -224,14 +267,12 @@ canvas.addEventListener('click', (e) => {
   }
 });
 
-// Rotate agent tasks gently every 4.5s
 setInterval(() => {
   if (coffeeMode) return;
   AGENTS.forEach((a) => { a.taskIdx = (a.taskIdx + 1) % a.tasks.length; });
   renderSidebar();
 }, 4500);
 
-// ---------- DRAWING HELPERS ----------
 function drawRoundRect(x, y, w, h, r, fill, stroke, lw = 2) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
@@ -242,124 +283,97 @@ function drawRoundRect(x, y, w, h, r, fill, stroke, lw = 2) {
 function drawParkBackground() {
   ctx.fillStyle = '#1b3529';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  // Subtle grass dots
   ctx.fillStyle = '#234435';
-  for (let gx = 20; gx < canvas.width; gx += 48) {
-    for (let gy = 20; gy < canvas.height; gy += 48) {
+  for (let gx = 20; gx < canvas.width; gx += 52) {
+    for (let gy = 20; gy < canvas.height; gy += 52) {
       ctx.fillRect(gx, gy, 6, 4);
     }
   }
-  // Central hallway connecting top & bottom rooms
-  ctx.fillStyle = '#cbd5e1';
-  ctx.fillRect(40, 265, 1000, 130);
-  ctx.fillStyle = '#b9c6d6';
-  ctx.fillRect(40, 326, 1000, 8);
-  // Hallway plants
-  [85, 365, 710, 995].forEach((px) => {
-    ctx.fillStyle = '#7c5338';
-    ctx.fillRect(px - 8, 282, 16, 14);
-    ctx.fillStyle = '#16a34a';
-    ctx.beginPath(); ctx.arc(px, 278, 12, 0, Math.PI * 2); ctx.fill();
+  // Two sleek hallways connecting the 3 rows of rooms
+  [224, 475].forEach((hy) => {
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(40, hy, 1000, 61);
+    ctx.fillStyle = '#b4c2d4';
+    ctx.fillRect(40, hy + 28, 1000, 5);
   });
 }
 
 function drawRoom(r) {
   const isSel = selectedRoom && selectedRoom.id === r.id;
-  // Floor
   ctx.fillStyle = r.floor;
   ctx.fillRect(r.x, r.y, r.w, r.h);
 
-  // Subtle tile grid
   ctx.fillStyle = r.tile;
-  for (let tx = r.x; tx < r.x + r.w; tx += 28) {
-    for (let ty = r.y; ty < r.y + r.h; ty += 28) {
-      if (((tx + ty) / 28) % 2 === 0) ctx.fillRect(tx, ty, 28, 28);
+  for (let tx = r.x; tx < r.x + r.w; tx += 26) {
+    for (let ty = r.y; ty < r.y + r.h; ty += 26) {
+      if (((tx + ty) / 26) % 2 === 0) ctx.fillRect(tx, ty, 26, 26);
     }
   }
 
-  // Walls
   ctx.strokeStyle = isSel ? r.accent : '#1e293b';
-  ctx.lineWidth = isSel ? 5 : 4;
+  ctx.lineWidth = isSel ? 5 : 3.5;
   ctx.strokeRect(r.x, r.y, r.w, r.h);
 
-  // Room label plaque
-  drawRoundRect(r.x + r.w / 2 - 96, r.y - 14, 192, 26, 7, '#0f172a', r.accent, 2);
+  drawRoundRect(r.x + r.w / 2 - 106, r.y - 13, 212, 24, 7, '#0f172a', r.accent, 2);
   ctx.fillStyle = '#fff';
-  ctx.font = 'bold 12px Inter, sans-serif';
+  ctx.font = 'bold 11px Inter, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(r.name, r.x + r.w / 2, r.y + 3);
 
-  // Doorway opening into hallway
-  ctx.fillStyle = '#cbd5e1';
-  const doorY = r.y < 300 ? r.y + r.h - 4 : r.y - 3;
-  ctx.fillRect(r.x + r.w / 2 - 26, doorY, 52, 8);
-
-  // Desk / Table furniture
+  // Furniture
   if (r.id === 'lounge') {
-    // Ping-pong table + sofa
     drawRoundRect(r.desk.x, r.desk.y, r.desk.w, r.desk.h, 6, '#0ea5e9', '#0f172a', 2);
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(r.desk.x + r.desk.w / 2, r.desk.y); ctx.lineTo(r.desk.x + r.desk.w / 2, r.desk.y + r.desk.h); ctx.stroke();
-    // Cozy sofa
-    drawRoundRect(r.x + 28, r.y + 42, 92, 32, 8, '#8b5cf6', '#1e1b4b', 2);
+    drawRoundRect(r.x + 22, r.y + 36, 76, 26, 7, '#8b5cf6', '#1e1b4b', 2);
   } else {
     drawRoundRect(r.desk.x, r.desk.y, r.desk.w, r.desk.h, 6, '#8d6e63', '#4e342e', 2);
-    // Glowing monitor on desk
-    drawRoundRect(r.desk.x + r.desk.w / 2 - 22, r.desk.y + 6, 44, 18, 4, '#0f172a', r.accent, 2);
+    drawRoundRect(r.desk.x + r.desk.w / 2 - 20, r.desk.y + 6, 40, 16, 4, '#0f172a', r.accent, 2);
     ctx.fillStyle = r.accent;
-    ctx.fillRect(r.desk.x + r.desk.w / 2 - 16, r.desk.y + 10, 32, 10);
+    ctx.fillRect(r.desk.x + r.desk.w / 2 - 14, r.desk.y + 9, 28, 10);
   }
 
-  // Corner decorative plant
+  // Plant
   ctx.fillStyle = '#7c5338';
-  ctx.fillRect(r.x + r.w - 30, r.y + 24, 16, 14);
+  ctx.fillRect(r.x + r.w - 28, r.y + 22, 14, 12);
   ctx.fillStyle = '#15803d';
-  ctx.beginPath(); ctx.arc(r.x + r.w - 22, r.y + 20, 12, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(r.x + r.w - 21, r.y + 18, 10, 0, Math.PI * 2); ctx.fill();
 }
 
 function drawAgent(a) {
-  // Smooth walk toward target
   a.x += (a.tx - a.x) * 0.05;
   a.y += (a.ty - a.y) * 0.05;
-
-  const bob = Math.sin(t * 4 + a.x * 0.02) * (coffeeMode ? 1.5 : 2.5);
+  const bob = Math.sin(t * 4 + a.x * 0.02) * (coffeeMode ? 1.2 : 2.2);
   const px = a.x;
   const py = a.y + bob;
 
-  // Shadow
   ctx.fillStyle = 'rgba(0,0,0,0.28)';
-  ctx.beginPath(); ctx.ellipse(a.x, a.y + 16, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(a.x, a.y + 14, 12, 4.5, 0, 0, Math.PI * 2); ctx.fill();
 
-  // Body (pixel-art feel)
-  drawRoundRect(px - 11, py - 4, 22, 18, 5, a.color, '#0f172a', 2);
-  // Head
-  drawRoundRect(px - 10, py - 24, 20, 20, 6, '#fde68a', '#0f172a', 2);
-  // Eyes
+  drawRoundRect(px - 10, py - 3, 20, 16, 5, a.color, '#0f172a', 2);
+  drawRoundRect(px - 9, py - 21, 18, 18, 5, '#fde68a', '#0f172a', 2);
   ctx.fillStyle = '#0f172a';
-  ctx.fillRect(px - 5, py - 16, 3, 4);
-  ctx.fillRect(px + 2, py - 16, 3, 4);
+  ctx.fillRect(px - 4, py - 14, 2.5, 3.5);
+  ctx.fillRect(px + 1.5, py - 14, 2.5, 3.5);
 
-  // Selected ring
   if (selectedAgentId === a.id) {
     ctx.strokeStyle = '#06b6d4';
     ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.ellipse(a.x, a.y + 16, 20, 8, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(a.x, a.y + 14, 18, 7, 0, 0, Math.PI * 2); ctx.stroke();
   }
 
-  // Name badge
-  drawRoundRect(px - 36, py + 18, 72, 16, 5, '#0f172a', a.color, 1.5);
+  drawRoundRect(px - 36, py + 15, 72, 15, 5, '#0f172a', a.color, 1.5);
   ctx.fillStyle = '#fff';
-  ctx.font = 'bold 10px Inter, sans-serif';
+  ctx.font = 'bold 9.5px Inter, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(a.name, px, py + 29);
+  ctx.fillText(a.name, px, py + 26);
 
-  // Speech/status bubble
   const msg = coffeeMode ? '☕ Pausa' : a.tasks[a.taskIdx];
-  ctx.font = '600 10px Inter, sans-serif';
-  const tw = Math.min(180, ctx.measureText(msg).width + 18);
-  drawRoundRect(px - tw / 2, py - 50, tw, 20, 8, '#ffffff', '#0f172a', 1.5);
+  ctx.font = '600 9.5px Inter, sans-serif';
+  const tw = Math.min(180, ctx.measureText(msg).width + 16);
+  drawRoundRect(px - tw / 2, py - 44, tw, 18, 7, '#ffffff', '#0f172a', 1.4);
   ctx.fillStyle = '#0f172a';
-  ctx.fillText(msg, px, py - 37);
+  ctx.fillText(msg, px, py - 32);
 }
 
 function loop() {
@@ -370,6 +384,6 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-selectRoom(ROOMS[1]);
+selectRoom(ROOMS[0]);
 renderSidebar();
 loop();
