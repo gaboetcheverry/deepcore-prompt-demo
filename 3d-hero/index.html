@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Core Tech — Hero 3D Avatar Bot (deepcore.mx)</title>
+  <link rel="icon" type="image/png" href="../assets/deepcore-icon-transparent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="https://deepcore.mx" class="brand" target="_blank" rel="noopener">
+      <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech — Inteligencia profunda, resultados reales" />
+    </a>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#prompts">Prompts 3D</a>
+      <button type="button" class="btn-cta-sm" id="navWaBtn">Diagnóstico gratis →</button>
+    </nav>
+  </header>
+
+  <!-- Full-Height 3D Cursor-Reactive Avatar Bot Hero -->
+  <section class="hero-3d" id="heroStage" aria-label="Hero 3D reactivo al cursor">
+    <div class="hero-top">
+      <span class="eyebrow-pill"><span class="dot"></span> deepcore.mx · Avatar Bot 3D</span>
+      <h1>Inteligencia profunda.<br /><span class="grad">Resultados reales.</span></h1>
+      <p class="hero-lead">Mueve el cursor a la izquierda o derecha para interactuar con el asistente de Deep Core Tech.</p>
+    </div>
+
+    <!-- Interactive Stage: Left Card | 3D Avatar Bot | Right Card -->
+    <div class="stage-grid">
+      <article class="side-card side-left" id="cardLeft">
+        <span class="card-tag">IZQUIERDA · WEB</span>
+        <h3>Sistemas Web &amp; Apps</h3>
+        <p>Landings interactivas, tiendas, agendas y paneles a medida listos para vender 24/7.</p>
+        <a href="../studio/" class="card-link">Ver Studio en vivo →</a>
+      </article>
+
+      <div class="avatar-viewport" id="avatarViewport">
+        <div class="avatar-halo" id="avatarHalo" aria-hidden="true"></div>
+
+        <!-- Live Video Slots (automatically used when public/video1.mp4 & video2.mp4 are uploaded) -->
+        <video id="vidRight" class="avatar-video" src="public/video1.mp4" muted loop playsinline preload="metadata" hidden></video>
+        <video id="vidLeft" class="avatar-video" src="public/video2.mp4" muted loop playsinline preload="metadata" hidden></video>
+
+        <!-- Neutral Frame Fallback with smooth 3D cursor-reactive tilt -->
+        <div class="avatar-tilt" id="avatarTilt">
+          <img
+            src="assets/avatar-neutral.png"
+            alt="Avatar Bot de Deep Core Tech"
+            class="avatar-img"
+            id="avatarImg"
+          />
+          <div class="avatar-rim" id="avatarRim" aria-hidden="true"></div>
+        </div>
+
+        <div class="direction-indicator" id="dirIndicator">↔ Mueve el cursor</div>
+      </div>
+
+      <article class="side-card side-right" id="cardRight">
+        <span class="card-tag">DERECHA · IA</span>
+        <h3>Agentes IA &amp; Automatización</h3>
+        <p>Bots de WhatsApp 24/7, flujos n8n, seguimiento de leads y reportes automáticos.</p>
+        <a href="../" class="card-link">Ver demo MiPyME →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Services Strip -->
+  <section class="section" id="servicios">
+    <div class="section-head">
+      <p class="eyebrow">QUÉ CONSTRUIMOS EN DEEPCORE.MX</p>
+      <h2>Diseño que impresiona. Sistemas que venden.</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="p-num">01</span>
+        <h3>Sitios 3D &amp; Conversión</h3>
+        <p>Hero reactivo al cursor con carga rápida en móvil y llamado a la acción directo a WhatsApp.</p>
+      </div>
+      <div class="pillar">
+        <span class="p-num">02</span>
+        <h3>Automatización IA</h3>
+        <p>Conectamos tu web con WhatsApp, Mercado Pago, SPEI, Google Calendar, CRM y CFDI 4.0.</p>
+      </div>
+      <div class="pillar">
+        <span class="p-num">03</span>
+        <h3>Video Promo con Voz</h3>
+        <p>Piezas 16:9 y 9:16 con locución en español de México, música 120 BPM e iluminación en cada CTA.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ready-to-use Kling 3.0 / Appimart Prompts (web-3d-animada-ia) -->
+  <section class="section prompts-section" id="prompts">
+    <div class="section-head">
+      <p class="eyebrow">FLUJO WEB-3D-ANIMADA-IA</p>
+      <h2>Prompts listos para animar este Avatar Bot</h2>
+      <p class="sec-sub">Descarga el frame neutro y súbelo a <strong>Kling 3.0</strong> (1080p, 4 s, <strong>sin audio</strong> = 32 créditos c/u) o <strong>Appimart / Seedance</strong> (sin marca de agua). Luego guarda los MP4 como <code>public/video1.mp4</code> y <code>public/video2.mp4</code>: este sitio los detecta solo.</p>
+    </div>
+
+    <div class="prompt-grid">
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>video1.mp4 · Cursor a la derecha (IA)</span>
+          <button type="button" class="copy-btn" data-copy="prompt1">Copiar</button>
+        </div>
+        <p id="prompt1">From the neutral starting frame, the minimalist matte black futuristic AI robot avatar smoothly turns its head and torso slightly to the right, glowing electric cyan and violet visor pulsing with energy toward the right side, subtle dark studio particles floating, calm confident expression, locked camera, 1080p, no text, no logos added, no audio.</p>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>video2.mp4 · Cursor a la izquierda (Web)</span>
+          <button type="button" class="copy-btn" data-copy="prompt2">Copiar</button>
+        </div>
+        <p id="prompt2">From the neutral starting frame, the minimalist matte black futuristic AI robot avatar smoothly turns its head and torso slightly to the left, glowing violet and royal blue visor pulsing with energy toward the left side, subtle dark studio particles floating, calm confident expression, locked camera, 1080p, no text, no logos added, no audio.</p>
+      </div>
+    </div>
+
+    <div class="download-row">
+      <a href="assets/avatar-neutral.png" download="deepcore-avatar-neutral.png" class="btn-outline">Descargar Frame Neutro (PNG) ↓</a>
+      <button type="button" class="btn-primary" id="bottomWaBtn">Solicitar implementación en deepcore.mx →</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech" class="footer-logo" />
+    <p>Inteligencia profunda, resultados reales · <a href="https://deepcore.mx" target="_blank" rel="noopener">deepcore.mx</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
