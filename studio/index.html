@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Core Tech Studio — Ve tu sitio cobrando vida en el momento</title>
+  <link rel="icon" type="image/png" href="../assets/deepcore-icon-transparent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <a href="../" class="brand-link" aria-label="Deep Core Tech">
+      <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech — Inteligencia profunda, resultados reales" class="brand-logo" />
+    </a>
+    <nav class="topbar-nav">
+      <span class="pill-live"><span class="dot"></span> Studio en vivo · 3D + IA</span>
+      <a href="#videos" class="nav-link">Ver videos promo</a>
+      <button type="button" class="btn-primary-sm" id="headerOrderBtn">Quiero mi sitio →</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <p class="eyebrow">DE IDEA A SITIO INTERACTIVO EN SEGUNDOS</p>
+      <h1 class="hero-title">
+        Mueve el cursor, personaliza y <span class="grad-text">ve tu sitio en vivo</span> ahora mismo
+      </h1>
+      <p class="hero-sub">
+        Así es como entregamos páginas para MiPyMEs en México: diseño interactivo 3D reactivo al cursor, WhatsApp directo, pagos, agenda y videos listos para vender.
+      </p>
+    </section>
+
+    <!-- Live Split-Screen Builder -->
+    <section class="studio-shell" aria-label="Constructor interactivo en vivo">
+      <!-- Left Controls -->
+      <aside class="controls-panel">
+        <div class="ctrl-group">
+          <span class="ctrl-label">1. Elige tu giro</span>
+          <div class="biz-grid" id="bizGrid">
+            <button type="button" class="biz-btn is-active" data-biz="barberia">Barbería</button>
+            <button type="button" class="biz-btn" data-biz="restaurante">Restaurante</button>
+            <button type="button" class="biz-btn" data-biz="tienda">Tienda</button>
+            <button type="button" class="biz-btn" data-biz="clinica">Clínica</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="bizName">2. Nombre de tu negocio</label>
+          <input type="text" id="bizName" class="ctrl-input" maxlength="40" value="Barbería El Rey" />
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="bizTagline">3. Tu promesa principal</label>
+          <input type="text" id="bizTagline" class="ctrl-input" maxlength="80" value="Cortes clásicos, barba y agenda en 30 segundos" />
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="bizWa">4. Tu WhatsApp (10 dígitos)</label>
+          <input type="tel" id="bizWa" class="ctrl-input" inputmode="numeric" maxlength="12" placeholder="Ej. 461 123 4567" />
+          <small class="ctrl-hint">El botón dentro del sitio se actualiza con tu número.</small>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">5. Estilo de color</span>
+          <div class="swatch-row" id="swatchRow">
+            <button type="button" class="swatch is-active" data-theme="deepcore" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4)" title="Deep Core Violeta/Cian"></button>
+            <button type="button" class="swatch" data-theme="emerald" style="background:linear-gradient(135deg,#10b981,#0f766e)" title="Esmeralda"></button>
+            <button type="button" class="swatch" data-theme="amber" style="background:linear-gradient(135deg,#f59e0b,#ea580c)" title="Ámbar Dorado"></button>
+            <button type="button" class="swatch" data-theme="electric" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)" title="Azul Eléctrico"></button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">6. Integraciones activas</span>
+          <div class="toggle-grid" id="toggleGrid">
+            <button type="button" class="int-toggle is-on" data-int="WhatsApp">WhatsApp</button>
+            <button type="button" class="int-toggle is-on" data-int="Mercado Pago">Mercado Pago</button>
+            <button type="button" class="int-toggle" data-int="SPEI">SPEI</button>
+            <button type="button" class="int-toggle is-on" data-int="Google Maps">Maps</button>
+            <button type="button" class="int-toggle is-on" data-int="Calendar">Calendar</button>
+            <button type="button" class="int-toggle" data-int="CFDI 4.0">CFDI 4.0</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-launch" id="launchSiteBtn">
+          Lanzar este sitio por WhatsApp →
+        </button>
+        <p class="ctrl-note">Recibes tu link público + video promo personalizado.</p>
+      </aside>
+
+      <!-- Right Live Preview -->
+      <div class="preview-panel">
+        <div class="preview-toolbar">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="preview-url" id="previewUrl">barberia-el-rey.deepcore.mx</div>
+          <div class="toolbar-actions">
+            <button type="button" class="tool-btn is-active" id="motionToggleBtn" title="Activar/desactivar reacción 3D al cursor">3D Cursor: ON</button>
+            <button type="button" class="tool-btn is-active" data-view="desktop">Desktop</button>
+            <button type="button" class="tool-btn" data-view="mobile">Móvil</button>
+          </div>
+        </div>
+
+        <div class="preview-stage" id="previewStage">
+          <div class="mock-site" id="mockSite" data-theme="deepcore">
+            <!-- Mock Navbar -->
+            <div class="mock-nav">
+              <strong id="mockNavBrand">Barbería El Rey</strong>
+              <span class="mock-nav-pill" id="mockNavStatus">● Abierto hoy</span>
+            </div>
+
+            <!-- 3D Cursor-Reactive Hero inside the live preview -->
+            <div class="mock-hero" id="mockHero">
+              <div class="mock-orb" id="mockOrb" aria-hidden="true"></div>
+              <div class="mock-hero-content" id="mockHeroContent">
+                <span class="mock-badge" id="mockBadge">Agenda y Citas · México</span>
+                <h2 id="mockTitle">Barbería El Rey</h2>
+                <p id="mockTagline">Cortes clásicos, barba y agenda en 30 segundos</p>
+                <div class="mock-cta-row">
+                  <button type="button" class="mock-cta" id="mockCtaBtn">Reservar por WhatsApp →</button>
+                  <span class="cursor-hint" id="cursorHint">↔ Mueve el cursor</span>
+                </div>
+              </div>
+              <div class="mock-3d-card" id="mock3dCard" aria-hidden="true">
+                <span class="card3d-label" id="mockCardLabel">Próximo espacio</span>
+                <strong id="mockCardValue">Hoy 5:30 pm</strong>
+                <small id="mockCardSub">Confirmación automática</small>
+              </div>
+            </div>
+
+            <!-- Dynamic Services / Products -->
+            <div class="mock-services" id="mockServices"></div>
+
+            <!-- Connected Integrations Bar -->
+            <div class="mock-int-bar">
+              <span class="mock-int-title">Conectado con:</span>
+              <div class="mock-int-pills" id="mockIntPills"></div>
+            </div>
+
+            <!-- Powered by official Deep Core Tech -->
+            <div class="mock-footer">
+              <img src="../assets/deepcore-icon-transparent.png" alt="DC" />
+              <span>Creado con <strong>Deep Core Tech</strong> · <a href="https://deepcore.mx" target="_blank" rel="noopener">deepcore.mx</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Promo Videos Showcase -->
+    <section class="videos-section" id="videos">
+      <div class="videos-head">
+        <p class="eyebrow">ASÍ PROMOVEMOS TU SISTEMA</p>
+        <h2>Videos demo listos para web, WhatsApp y Reels</h2>
+        <p class="hero-sub">Incluyen locución en español de México, música 120 BPM con neuromarketing e iluminación en cada llamado a la acción.</p>
+      </div>
+
+      <div class="videos-grid">
+        <article class="video-card video-wide">
+          <div class="video-meta">
+            <span>16:9 Horizontal · Web / LinkedIn</span>
+            <strong>19.5 s · Con voz + música</strong>
+          </div>
+          <video controls preload="metadata" playsinline>
+            <source src="../deepcore-promo.mp4" type="video/mp4" />
+          </video>
+        </article>
+
+        <article class="video-card video-tall">
+          <div class="video-meta">
+            <span>9:16 Vertical · Reels / Estados</span>
+            <strong>19.5 s · Zona segura</strong>
+          </div>
+          <video controls preload="metadata" playsinline>
+            <source src="../deepcore-promo-9x16.mp4" type="video/mp4" />
+          </video>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech" class="footer-logo" />
+      <p>Inteligencia profunda, resultados reales · <a href="https://deepcore.mx" target="_blank" rel="noopener">deepcore.mx</a></p>
+    </div>
+    <p class="footer-note">¿También quieres el video 3D reactivo con Kling/Seedance? <a href="../">Prueba la demo principal →</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
