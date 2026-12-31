@@ -61,10 +61,18 @@
       </div>
 
       <div class="room-inspector" id="roomInspector">
-        <span class="ins-tag">SALA SELECCIONADA</span>
-        <strong id="insTitle">Demo MiPyME &amp; Studio</strong>
+        <div class="ins-avatar-row">
+          <img src="../3d-hero/assets/avatar-neutral.png" alt="Avatar Bot Deep Core Tech" class="ins-bot-img" id="insBotImg" />
+          <div>
+            <span class="ins-tag" id="insTag">SALA SELECCIONADA</span>
+            <strong id="insTitle">Ecosistema EduIA 360</strong>
+          </div>
+        </div>
         <p id="insDesc">Haz clic en cualquier sala del mapa o en un agente para ver su enlace en vivo y nota en Obsidian.</p>
-        <a href="../" target="_blank" rel="noopener" class="ins-link" id="insLink">Abrir proyecto en vivo →</a>
+        <div class="ins-actions">
+          <a href="../3d-hero/" target="_blank" rel="noopener" class="ins-link" id="insLink">Abrir proyecto en vivo →</a>
+          <a href="../3d-hero/" target="_blank" rel="noopener" class="ins-bot-link">Ver Avatar Bot 3D</a>
+        </div>
       </div>
     </aside>
 
@@ -75,8 +83,93 @@
       </div>
       <div class="canvas-footer">
         <span>Haz clic en una sala para abrir su proyecto · Memoria sincronizada con <code>Boveda-Agentes</code></span>
-        <span id="liveLog">● Sin conflictos · Un escritor por archivo</span>
+        <span id="liveLog">● 6 agentes activos en 9 salas</span>
       </div>
+
+      <!-- Complete Clickable Ecosystem Hub (Public + Local/Docker + Avatar Bot + Videos) -->
+      <section class="hub-grid-wrap" aria-label="Directorio completo de proyectos">
+        <div class="hub-head">
+          <h3>Todos tus proyectos en un solo lugar</h3>
+          <span>En vivo (GitHub Pages) + Local / Docker</span>
+        </div>
+
+        <div class="hub-grid">
+          <a href="../3d-hero/" target="_blank" rel="noopener" class="hub-card featured">
+            <img src="../3d-hero/assets/avatar-neutral.png" alt="Avatar Bot 3D" class="hub-thumb" />
+            <div>
+              <span class="hub-badge live">EN VIVO · 3D</span>
+              <strong>Avatar Bot 3D (deepcore.mx)</strong>
+              <small>Clips 1080p reactivos al cursor</small>
+            </div>
+          </a>
+
+          <a href="../" target="_blank" rel="noopener" class="hub-card">
+            <span class="hub-badge live">EN VIVO</span>
+            <strong>Demo MiPyME (Prompt + Cables)</strong>
+            <small>4 categorías · 8 integraciones MX</small>
+          </a>
+
+          <a href="../studio/" target="_blank" rel="noopener" class="hub-card">
+            <span class="hub-badge live">EN VIVO</span>
+            <strong>Studio 3D en Vivo</strong>
+            <small>Constructor split-screen + videos</small>
+          </a>
+
+          <a href="../instituto-desafio/" target="_blank" rel="noopener" class="hub-card">
+            <span class="hub-badge live">EN VIVO</span>
+            <strong>Instituto Desafío (Vocero IA)</strong>
+            <small>Simulador WhatsApp + Kanban 5 etapas</small>
+          </a>
+
+          <a href="../meta-ads-factory/" target="_blank" rel="noopener" class="hub-card">
+            <span class="hub-badge live">EN VIVO</span>
+            <strong>Fábrica Meta Ads + Dashboard</strong>
+            <small>3 anuncios A/B + CSV semáforo</small>
+          </a>
+
+          <a href="../deepcore-promo-9x16.mp4?v=5" target="_blank" rel="noopener" class="hub-card">
+            <span class="hub-badge media">REEL 9:16</span>
+            <strong>Video Promo Vertical (dipcór tec)</strong>
+            <small>19.5 s · voz MX + música 120 BPM</small>
+          </a>
+
+          <a href="../deepcore-promo.mp4?v=5" target="_blank" rel="noopener" class="hub-card">
+            <span class="hub-badge media">VIDEO 16:9</span>
+            <strong>Video Promo Horizontal (dipcór tec)</strong>
+            <small>19.5 s · 1280×720 · -14 LUFS</small>
+          </a>
+
+          <div class="hub-card local-card">
+            <span class="hub-badge local">DOCKER · LOCAL</span>
+            <strong>Ecosistema EduIA 360</strong>
+            <small>Twenty CRM + n8n + 3DLab / WebAR</small>
+          </div>
+
+          <div class="hub-card local-card">
+            <span class="hub-badge local">LOCAL</span>
+            <strong>JARVIS &amp; AIOS 360</strong>
+            <small>j.a.r.v.y.s.-ai-assistant + n8n</small>
+          </div>
+
+          <div class="hub-card local-card">
+            <span class="hub-badge local">LOCAL</span>
+            <strong>CRM Prospector Plus</strong>
+            <small>Agente prospección + ETECME</small>
+          </div>
+
+          <div class="hub-card local-card">
+            <span class="hub-badge local">DOCKER · LOCAL</span>
+            <strong>Digital Identity 360</strong>
+            <small>Supabase local + Tarjeta digital</small>
+          </div>
+
+          <div class="hub-card local-card">
+            <span class="hub-badge local">LOCAL</span>
+            <strong>Ebook Pro &amp; IA en tu Bolsillo</strong>
+            <small>Cursos, talleres y Verticales</small>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
