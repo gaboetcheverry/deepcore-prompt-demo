@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Core Tech — Oficina Virtual de Agentes IA</title>
+  <link rel="icon" type="image/png" href="../assets/deepcore-icon-transparent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top HUD Bar (Habblaud-inspired with Deep Core Tech brand) -->
+  <header class="hud-top">
+    <div class="hud-left">
+      <a href="../" class="brand" aria-label="Deep Core Tech">
+        <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech" />
+      </a>
+      <span class="badge-mode"><span class="dot-live"></span> Oficina Virtual · Simulación</span>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat"><strong id="statRooms">6</strong><span>salas</span></div>
+      <div class="stat"><strong id="statAgents">4</strong><span>agentes</span></div>
+      <div class="stat green"><strong id="statWorking">4</strong><span>trabajando</span></div>
+      <div class="stat cyan"><strong>OK</strong><span>bóveda</span></div>
+    </div>
+
+    <div class="hud-engines">
+      <div class="engine-pill antigravity">
+        <span class="eng-dot">A</span>
+        <div>
+          <strong>Antigravity</strong>
+          <small>Local · Skills activas</small>
+        </div>
+      </div>
+      <div class="engine-pill hermes">
+        <span class="eng-dot">H</span>
+        <div>
+          <strong>Hermes</strong>
+          <small>Nemotron 3.5 · 24/7</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="side-head">
+        <h2>Oficina Deep Core</h2>
+        <input type="search" id="searchInput" placeholder="Buscar agente o proyecto..." />
+      </div>
+
+      <div class="agent-list" id="agentList"></div>
+
+      <div class="side-controls">
+        <button type="button" class="btn-ctrl is-active" id="workModeBtn">Modo trabajo</button>
+        <button type="button" class="btn-ctrl" id="coffeeBtn">Ir al Lounge ☕</button>
+      </div>
+
+      <div class="room-inspector" id="roomInspector">
+        <span class="ins-tag">SALA SELECCIONADA</span>
+        <strong id="insTitle">Demo MiPyME &amp; Studio</strong>
+        <p id="insDesc">Haz clic en cualquier sala del mapa o en un agente para ver su enlace en vivo y nota en Obsidian.</p>
+        <a href="../" target="_blank" rel="noopener" class="ins-link" id="insLink">Abrir proyecto en vivo →</a>
+      </div>
+    </aside>
+
+    <!-- Main Pixel-Art Office Canvas -->
+    <main class="office-wrap">
+      <div class="canvas-shell">
+        <canvas id="officeCanvas" width="1080" height="660" aria-label="Mapa animado de la oficina virtual de Deep Core Tech"></canvas>
+      </div>
+      <div class="canvas-footer">
+        <span>Haz clic en una sala para abrir su proyecto · Memoria sincronizada con <code>Boveda-Agentes</code></span>
+        <span id="liveLog">● Sin conflictos · Un escritor por archivo</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
