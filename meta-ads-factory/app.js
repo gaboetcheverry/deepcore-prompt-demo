@@ -31,6 +31,21 @@ let rows = SAMPLE_ROWS.map((r) => ({ ...r }));
 const kpiRow = document.getElementById('kpiRow');
 const adsTbody = document.getElementById('adsTbody');
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function csvSafeCell(str) {
+  const val = String(str ?? '');
+  const neutralized = /^[=+\-@\t\r]/.test(val) ? `'${val}` : val;
+  return `"${neutralized.replace(/"/g, '""')}"`;
+}
+
 function fmtMoney(n) {
   return `$${Math.round(n).toLocaleString('es-MX')}`;
 }
@@ -72,7 +87,7 @@ function renderDashboard() {
 
       return `
         <tr>
-          <td><input class="name-in" type="text" data-i="${i}" data-f="name" value="${r.name.replace(/"/g, '&quot;')}" /></td>
+          <td><input class="name-in" type="text" data-i="${i}" data-f="name" value="${escapeHtml(r.name)}" /></td>
           <td><input type="number" min="0" data-i="${i}" data-f="spend" value="${spend}" /></td>
           <td><input type="number" min="0" data-i="${i}" data-f="impressions" value="${imp}" /></td>
           <td><input type="number" min="0" data-i="${i}" data-f="clicks" value="${clk}" /></td>
@@ -121,7 +136,7 @@ document.getElementById('resetDemoBtn').addEventListener('click', () => {
 
 document.getElementById('exportCsvBtn').addEventListener('click', () => {
   const header = 'name,spend,impressions,clicks,leads\n';
-  const body = rows.map((r) => `"${r.name.replace(/"/g, '""')}",${r.spend},${r.impressions},${r.clicks},${r.leads}`).join('\n');
+  const body = rows.map((r) => `${csvSafeCell(r.name)},${Number(r.spend)||0},${Number(r.impressions)||0},${Number(r.clicks)||0},${Number(r.leads)||0}`).join('\n');
   const blob = new Blob([header + body], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);

@@ -2,14 +2,15 @@
 // Configura aquí tu número de WhatsApp por defecto (o pasa ?wa=52XXXXXXXXXX en la URL)
 const DEFAULT_WHATSAPP_NUMBER = '524611824875';
 const urlWaParam = new URLSearchParams(window.location.search).get('wa');
-const AGENCY_WHATSAPP = urlWaParam ? urlWaParam.replace(/\D/g, '') : DEFAULT_WHATSAPP_NUMBER;
 
 function normalizeMxPhone(raw) {
   const digits = (raw || '').replace(/\D/g, '');
   if (digits.length === 10) return `52${digits}`;
-  if (digits.length >= 12 && digits.startsWith('52')) return digits;
+  if ((digits.length === 12 || digits.length === 13) && digits.startsWith('52')) return digits;
   return '';
 }
+
+const AGENCY_WHATSAPP = normalizeMxPhone(urlWaParam) || DEFAULT_WHATSAPP_NUMBER;
 
 // 8 Integraciones que más venden en MiPyMEs actualmente en México
 const INTEGRATIONS = [

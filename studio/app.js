@@ -1,7 +1,15 @@
 // Deep Core Tech Studio — Live Cursor-Reactive Builder & Showcase
 const DEFAULT_WA = '524611824875';
 const urlWa = new URLSearchParams(window.location.search).get('wa');
-const AGENCY_WA = urlWa ? urlWa.replace(/\D/g, '') : DEFAULT_WA;
+
+function normalizeMxPhone(raw) {
+  const digits = (raw || '').replace(/\D/g, '');
+  if (digits.length === 10) return `52${digits}`;
+  if ((digits.length === 12 || digits.length === 13) && digits.startsWith('52')) return digits;
+  return '';
+}
+
+const AGENCY_WA = normalizeMxPhone(urlWa) || DEFAULT_WA;
 
 const TEMPLATES = {
   barberia: {
@@ -94,13 +102,6 @@ function slugify(str) {
     .toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mi-negocio';
-}
-
-function normalizeMxPhone(raw) {
-  const digits = (raw || '').replace(/\D/g, '');
-  if (digits.length === 10) return `52${digits}`;
-  if (digits.length >= 12 && digits.startsWith('52')) return digits;
-  return '';
 }
 
 function getActiveIntegrations() {
