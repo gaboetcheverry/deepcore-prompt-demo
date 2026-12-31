@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instituto Desafío, A.C. — Sistema de Admisiones por WhatsApp con IA</title>
+  <link rel="icon" type="image/png" href="../assets/deepcore-icon-transparent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="brand-pair">
+      <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech" class="dc-logo" />
+      <span class="pair-sep" aria-hidden="true">×</span>
+      <span class="client-name">Instituto Desafío, A.C.</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#simulador">Probar Asistente</a>
+      <a href="#embudo">Embudo</a>
+      <a href="#inversion">Inversión</a>
+      <button type="button" class="btn-cta-sm" id="navWaBtn">Coordinar activación →</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero 3D -->
+    <section class="hero" id="heroStage">
+      <span class="pill">PROPUESTA EXCLUSIVA · INSTITUTODESAFIO.ORG</span>
+      <h1>Sistema de Admisiones por <span class="grad">WhatsApp con IA</span></h1>
+      <p class="hero-sub">
+        Atención cálida 24/7 con enfoque humanista, calificación de aspirantes para <strong>Maestría</strong>, <strong>Doctorado</strong> y <strong>programas cortos</strong>, embudo visual de seguimiento y agendamiento de sesiones informativas.
+      </p>
+
+      <div class="hero-meta">
+        <div><span>Preparada para</span><strong>Instituto Desafío, A.C.</strong></div>
+        <div><span>Elaborada por</span><strong>Gabriel Etcheverry · Deep Core Tech</strong></div>
+        <div><span>Activación</span><strong>5 a 7 días · Nube 24/7</strong></div>
+      </div>
+
+      <div class="gratitude-note">
+        <strong>Nota personal de Gabriel Etcheverry:</strong> Como agradecimiento por todo el apoyo recibido durante mi Maestría y Doctorado, el diseño, implementación, configuración y puesta en marcha inicial (<strong>$0 MXN</strong>) corren completamente por mi cuenta.
+      </div>
+    </section>
+
+    <!-- Interactive Live Simulator: Humanist AI WhatsApp Assistant -->
+    <section class="section" id="simulador">
+      <div class="section-head">
+        <p class="eyebrow">PRUÉBALO EN VIVO</p>
+        <h2>Simulador del Asistente IA con Enfoque Humanista</h2>
+        <p class="sec-sub">Elige una pregunta frecuente de un aspirante para ver cómo responde la IA y cuándo escala automáticamente al equipo humano.</p>
+      </div>
+
+      <div class="sim-shell">
+        <div class="sim-triggers">
+          <span class="triggers-title">Simular consulta de un aspirante:</span>
+          <button type="button" class="trig-btn is-active" data-flow="maestria">🎓 Me interesa la Maestría</button>
+          <button type="button" class="trig-btn" data-flow="doctorado">📘 Información del Doctorado</button>
+          <button type="button" class="trig-btn" data-flow="corto">✨ Programas cortos</button>
+          <button type="button" class="trig-btn" data-flow="beca">💬 Costos exactos y becas (escalado)</button>
+          <button type="button" class="trig-btn" data-flow="sesion">📅 Agendar sesión informativa</button>
+        </div>
+
+        <div class="wa-phone">
+          <div class="wa-head">
+            <div class="wa-avatar">ID</div>
+            <div>
+              <strong>Admisiones Instituto Desafío</strong>
+              <span id="waStatus">● Asistente IA activo · 24/7</span>
+            </div>
+          </div>
+          <div class="wa-chat" id="waChat"></div>
+          <div class="wa-foot">
+            <span id="waStageTag">Etapa Kanban: Interesado nuevo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Stage Admissions Funnel -->
+    <section class="section" id="embudo">
+      <div class="section-head">
+        <p class="eyebrow">EMBUDO VISUAL (KANBAN)</p>
+        <h2>Ningún aspirante se queda sin respuesta</h2>
+        <p class="sec-sub">Cada conversación avanza por etapas claras dentro de una bandeja centralizada para todo el equipo de admisiones.</p>
+      </div>
+
+      <div class="funnel-row">
+        <div class="f-step" data-stage="1"><span>ETAPA 1</span><strong>Interesado nuevo</strong><small>Saludo cálido automático</small></div>
+        <div class="f-step" data-stage="2"><span>ETAPA 2</span><strong>Programa identificado</strong><small>Maestría, Doctorado o corto</small></div>
+        <div class="f-step" data-stage="3"><span>ETAPA 3</span><strong>Sesión informativa</strong><small>Entrevista coordinada</small></div>
+        <div class="f-step" data-stage="4"><span>ETAPA 4</span><strong>Documentación</strong><small>Validación de requisitos</small></div>
+        <div class="f-step" data-stage="5"><span>ETAPA 5</span><strong>Inscrito</strong><small>Seguimiento finalizado</small></div>
+      </div>
+    </section>
+
+    <!-- 6 Included Modules -->
+    <section class="section">
+      <div class="section-head">
+        <p class="eyebrow">¿QUÉ INCLUYE LA SOLUCIÓN?</p>
+        <h2>6 pilares diseñados para Instituto Desafío, A.C.</h2>
+      </div>
+
+      <div class="modules-grid">
+        <article class="mod-card">
+          <h3>WhatsApp Business Oficial (Meta API)</h3>
+          <p>Conexión oficial mediante Cloud API de Meta con bandeja centralizada para atender desde un solo lugar sin perder historial.</p>
+        </article>
+        <article class="mod-card">
+          <h3>Asistente IA con Enfoque Humanista</h3>
+          <p>Respuestas claras y cálidas sobre Maestría, Doctorado y programas cortos, basadas <strong>únicamente</strong> en información oficial del Instituto.</p>
+        </article>
+        <article class="mod-card">
+          <h3>Embudo Visual de Admisiones (Kanban)</h3>
+          <p>Seguimiento ordenado por etapas claras para evitar que aspirantes a posgrados se queden sin seguimiento.</p>
+        </article>
+        <article class="mod-card">
+          <h3>Control Humano Total (Escalado)</h3>
+          <p>Ante dudas de costos exactos, becas, equivalencias o petición de hablar con una persona, la IA se pausa y entrega el chat al equipo.</p>
+        </article>
+        <article class="mod-card">
+          <h3>Agendamiento de Sesiones</h3>
+          <p>Facilita coordinar entrevistas o sesiones informativas manteniendo el registro de contacto de cada aspirante.</p>
+        </article>
+        <article class="mod-card">
+          <h3>Instancia Propia y Privada</h3>
+          <p>Servidor, base de datos PostgreSQL y conversaciones exclusivas para Instituto Desafío, A.C., protegidas con HTTPS y Cloudflare.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Investment & Operation -->
+    <section class="section" id="inversion">
+      <div class="section-head">
+        <p class="eyebrow">INVERSIÓN Y TRANSPARENCIA</p>
+        <h2>Resumen de Inversión y Operación</h2>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card light">
+          <span class="p-label">IMPLEMENTACIÓN / SETUP INICIAL</span>
+          <strong class="p-big">$0 <span>MXN</span></strong>
+          <p>100% bonificado en agradecimiento. Incluye despliegue, configuración de WhatsApp, base de conocimiento inicial, pruebas y capacitación básica al equipo.</p>
+        </div>
+        <div class="price-card dark">
+          <span class="p-label">CUOTA SIMBÓLICA MENSUAL</span>
+          <strong class="p-big">$500 <span>MXN / mes</span></strong>
+          <p>Cubre operación 24/7 en servidor en la nube, seguridad SSL/Cloudflare, respaldos periódicos, consumo moderado de IA y mantenimiento continuo.</p>
+        </div>
+      </div>
+
+      <div class="transparency-box">
+        <strong>Transparencia (costos externos NO incluidos, solo si aplican):</strong>
+        <ul>
+          <li><strong>Línea telefónica dedicada:</strong> chip o eSIM nuevo para vincular el número oficial de WhatsApp Business (sin WhatsApp personal activo).</li>
+          <li><strong>Plantillas de pago en Meta:</strong> responder cuando el aspirante escribe primero no tiene costo de intermediarios; campañas masivas fuera de la ventana de 24 h se pagan directo a Meta.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-row">
+        <div class="t-card"><span>1</span><strong>Información oficial</strong><p>Definir preguntas frecuentes, horarios, enlace de citas y número dedicado.</p></div>
+        <div class="t-card"><span>2</span><strong>Despliegue y pruebas</strong><p>Instancia exclusiva en la nube, conexión Meta Cloud API y pruebas reales en vivo.</p></div>
+        <div class="t-card"><span>3</span><strong>Entrega al equipo</strong><p>Accesos para admisiones, toma manual de chats y operación estable 24/7.</p></div>
+      </div>
+
+      <div class="final-cta">
+        <h2>¿Listos para activar Vocero en Instituto Desafío?</h2>
+        <p>Quedo atento para resolver cualquier duda y coordinar la activación en 5 a 7 días.</p>
+        <button type="button" class="btn-wa-big" id="footerWaBtn">Coordinar activación por WhatsApp →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech" class="footer-logo" />
+    <p>Propuesta exclusiva para Instituto Desafío, A.C. · Elaborada por Gabriel Etcheverry · <a href="https://deepcore.mx" target="_blank" rel="noopener">deepcore.mx</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
