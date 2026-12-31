@@ -3,13 +3,21 @@ const canvas = document.getElementById('officeCanvas');
 const ctx = canvas.getContext('2d');
 
 const ROOMS = [
-  // Row 1 (Core Platforms)
+  // Row 1 (Core Platforms — Local / Docker)
   {
     id: 'eduia360',
     name: 'Ecosistema EduIA 360',
     x: 40, y: 34, w: 310, h: 190,
     floor: '#e8f0fe', tile: '#dae6fc', accent: '#2563eb',
-    url: 'https://deepcore.mx',
+    url: null,
+    badge: 'DOCKER · LOCAL',
+    paths: [
+      'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_Diagnostico_Inteligente_v1.0.0',
+      'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_3DLab',
+      'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_WebAR',
+      'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_TwentyCRM',
+      'Docker: eduia360-twenty-* · eduia360-n8n',
+    ],
     note: '[[Ecosistema EduIA 360]]',
     desc: 'Diagnóstico Inteligente, 3DLab, WebAR, OpenUltron, Twenty CRM y n8n activos en Docker.',
     desk: { x: 120, y: 98, w: 130, h: 40 },
@@ -19,7 +27,13 @@ const ROOMS = [
     name: 'JARVIS & AIOS 360',
     x: 385, y: 34, w: 310, h: 190,
     floor: '#f1ebfe', tile: '#e4d9fc', accent: '#7c3aed',
-    url: 'https://deepcore.mx',
+    url: null,
+    badge: 'LOCAL · MULTI-AGENTE',
+    paths: [
+      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\j.a.r.v.y.s.-ai-assistant',
+      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Documentos\\AIOS360_n8n_Chat_Integration',
+      'C:\\Users\\Gabriel Etcheverry\\Documents\\JARVIS_BACKUPS',
+    ],
     note: '[[JARVIS y AIOS 360]]',
     desc: 'Asistente JARVIS, AIOS 360, integración n8n/chat y contrato de interoperabilidad con Hermes.',
     desk: { x: 470, y: 98, w: 130, h: 40 },
@@ -29,7 +43,13 @@ const ROOMS = [
     name: 'CRM Prospector Plus',
     x: 730, y: 34, w: 310, h: 190,
     floor: '#fef3e6', tile: '#fce6cc', accent: '#ea580c',
-    url: 'https://deepcore.mx',
+    url: null,
+    badge: 'LOCAL · CRM',
+    paths: [
+      'C:\\Users\\Gabriel Etcheverry\\Documents\\Agente prospección plus',
+      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Agente-Prospeccion-DEMO-EduIA360',
+      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Agente-Prospeccion-ETECME',
+    ],
     note: '[[CRM Prospector Plus]]',
     desc: 'Agente prospección plus, demos sectoriales (EduIA 360, ETECME) y CRM Twenty en Docker.',
     desk: { x: 815, y: 98, w: 130, h: 40 },
@@ -60,7 +80,13 @@ const ROOMS = [
     name: 'Digital Identity 360',
     x: 730, y: 285, w: 310, h: 190,
     floor: '#e8f5f5', tile: '#d6ebeb', accent: '#0d9488',
-    url: 'https://deepcore.mx',
+    url: null,
+    badge: 'DOCKER · SUPABASE LOCAL',
+    paths: [
+      'C:\\Users\\Gabriel Etcheverry\\Documents\\DigitalIdentity360',
+      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Tarjeta digital',
+      'Docker: supabase_*_digital-identity-360-local',
+    ],
     note: '[[Digital Identity 360]]',
     desc: 'Identidad y Tarjeta Digital 360 respaldada por Supabase local (auth, storage y PostgreSQL).',
     desk: { x: 815, y: 349, w: 130, h: 40 },
@@ -91,7 +117,14 @@ const ROOMS = [
     name: 'Ebook Pro & Lounge',
     x: 730, y: 536, w: 310, h: 190,
     floor: '#efe6dc', tile: '#e3d5c6', accent: '#ec4899',
-    url: '../',
+    url: null,
+    badge: 'LOCAL · CURSOS Y EBOOKS',
+    paths: [
+      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Deploy_Netlify_IA_en_tu_bolsillo',
+      'C:\\Users\\Gabriel Etcheverry\\Documents\\Uso ético IA en Educación',
+      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Cursos-Talleres',
+      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Documentos\\Sitios web pro',
+    ],
     note: '[[Ebook Pro e IA en tu Bolsillo]]',
     desc: 'IA en tu Bolsillo, Ebook Pro, Cursos-Talleres, Clientes Verticales y zona de café para agentes.',
     desk: { x: 825, y: 608, w: 112, h: 46 },
@@ -180,12 +213,60 @@ const liveLog = document.getElementById('liveLog');
 const agentList = document.getElementById('agentList');
 const searchInput = document.getElementById('searchInput');
 
+const projModal = document.getElementById('projModal');
+const pmBadge = document.getElementById('pmBadge');
+const pmTitle = document.getElementById('pmTitle');
+const pmDesc = document.getElementById('pmDesc');
+const pmPaths = document.getElementById('pmPaths');
+const pmNote = document.getElementById('pmNote');
+
+function openProjectModal(room) {
+  pmBadge.textContent = room.badge || 'PROYECTO LOCAL';
+  pmTitle.textContent = room.name;
+  pmDesc.textContent = room.desc;
+  pmPaths.innerHTML = (room.paths || [])
+    .map((p) => `<div class="pm-item"><code>${p}</code><button type="button" class="pm-copy" data-path="${p.replace(/"/g, '&quot;')}">Copiar</button></div>`)
+    .join('');
+  pmNote.textContent = `Nota en Obsidian: ${room.note} (dentro de Boveda-Agentes/Proyectos/). Este proyecto corre en tu PC / Docker, no en un sitio público.`;
+  pmPaths.querySelectorAll('.pm-copy').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn.dataset.path).then(() => {
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar'; }, 1400);
+      });
+    });
+  });
+  projModal.hidden = false;
+}
+
+document.getElementById('closeProjModal').addEventListener('click', () => { projModal.hidden = true; });
+projModal.addEventListener('click', (e) => { if (e.target === projModal) projModal.hidden = true; });
+
+document.querySelectorAll('[data-modal]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const r = ROOMS.find((rm) => rm.id === btn.dataset.modal);
+    if (r) openProjectModal(r);
+  });
+});
+
 function selectRoom(room) {
   selectedRoom = room;
   insTitle.textContent = room.name;
   insDesc.textContent = `${room.desc} (${room.note})`;
-  insLink.href = room.url;
-  insLink.textContent = room.url.startsWith('http') ? 'Visitar sitio →' : 'Abrir proyecto en vivo →';
+  if (room.url) {
+    insLink.href = room.url;
+    insLink.target = '_blank';
+    insLink.onclick = null;
+    insLink.textContent = 'Abrir proyecto en vivo →';
+  } else {
+    insLink.href = '#';
+    insLink.target = '_self';
+    insLink.textContent = 'Ver rutas y Docker →';
+    insLink.onclick = (e) => {
+      e.preventDefault();
+      openProjectModal(room);
+    };
+  }
 }
 
 function renderSidebar() {
