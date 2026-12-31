@@ -3,14 +3,17 @@ const canvas = document.getElementById('officeCanvas');
 const ctx = canvas.getContext('2d');
 
 const ROOMS = [
-  // Row 1 (Core Platforms — Local / Docker)
   {
     id: 'eduia360',
     name: 'Ecosistema EduIA 360',
     x: 40, y: 34, w: 310, h: 190,
     floor: '#e8f0fe', tile: '#dae6fc', accent: '#2563eb',
-    url: null,
-    badge: 'DOCKER · LOCAL',
+    url: 'http://localhost:3020',
+    liveLinks: [
+      { label: 'Abrir Twenty CRM (:3020) →', href: 'http://localhost:3020' },
+      { label: 'Abrir n8n EduIA (:5678) →', href: 'http://localhost:5678' },
+    ],
+    badge: 'DOCKER · :3020 / :5678',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_Diagnostico_Inteligente_v1.0.0',
       'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_3DLab',
@@ -27,8 +30,11 @@ const ROOMS = [
     name: 'JARVIS & AIOS 360',
     x: 385, y: 34, w: 310, h: 190,
     floor: '#f1ebfe', tile: '#e4d9fc', accent: '#7c3aed',
-    url: null,
-    badge: 'LOCAL · MULTI-AGENTE',
+    url: 'http://localhost:5678',
+    liveLinks: [
+      { label: 'Abrir n8n Flujos (:5678) →', href: 'http://localhost:5678' },
+    ],
+    badge: 'LOCAL · MULTI-AGENTE (:5678)',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\j.a.r.v.y.s.-ai-assistant',
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Documentos\\AIOS360_n8n_Chat_Integration',
@@ -43,8 +49,12 @@ const ROOMS = [
     name: 'CRM Prospector Plus',
     x: 730, y: 34, w: 310, h: 190,
     floor: '#fef3e6', tile: '#fce6cc', accent: '#ea580c',
-    url: null,
-    badge: 'LOCAL · CRM',
+    url: 'http://localhost:3020',
+    liveLinks: [
+      { label: 'Abrir Twenty CRM (:3020) →', href: 'http://localhost:3020' },
+      { label: 'Abrir Vocero CRM (:3050) →', href: 'http://127.0.0.1:3050' },
+    ],
+    badge: 'DOCKER · :3020 / :3050',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Documents\\Agente prospección plus',
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Agente-Prospeccion-DEMO-EduIA360',
@@ -80,8 +90,12 @@ const ROOMS = [
     name: 'Digital Identity 360',
     x: 730, y: 285, w: 310, h: 190,
     floor: '#e8f5f5', tile: '#d6ebeb', accent: '#0d9488',
-    url: null,
-    badge: 'DOCKER · SUPABASE LOCAL',
+    url: 'http://localhost:54323',
+    liveLinks: [
+      { label: 'Abrir Supabase Studio (:54323) →', href: 'http://localhost:54323' },
+      { label: 'Abrir Mailpit (:54324) →', href: 'http://localhost:54324' },
+    ],
+    badge: 'DOCKER · SUPABASE (:54323)',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Documents\\DigitalIdentity360',
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Tarjeta digital',
@@ -117,8 +131,12 @@ const ROOMS = [
     name: 'Ebook Pro & Lounge',
     x: 730, y: 536, w: 310, h: 190,
     floor: '#efe6dc', tile: '#e3d5c6', accent: '#ec4899',
-    url: null,
-    badge: 'LOCAL · CURSOS Y EBOOKS',
+    url: 'http://localhost:9001',
+    liveLinks: [
+      { label: 'Abrir Penpot Design (:9001) →', href: 'http://localhost:9001' },
+      { label: 'Abrir Vocero CRM (:3050) →', href: 'http://127.0.0.1:3050' },
+    ],
+    badge: 'LOCAL · PENPOT (:9001)',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Deploy_Netlify_IA_en_tu_bolsillo',
       'C:\\Users\\Gabriel Etcheverry\\Documents\\Uso ético IA en Educación',
@@ -126,7 +144,7 @@ const ROOMS = [
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Documentos\\Sitios web pro',
     ],
     note: '[[Ebook Pro e IA en tu Bolsillo]]',
-    desc: 'IA en tu Bolsillo, Ebook Pro, Cursos-Talleres, Clientes Verticales y zona de café para agentes.',
+    desc: 'IA en tu Bolsillo, Ebook Pro, Cursos-Talleres, Penpot Design y zona de café para agentes.',
     desk: { x: 825, y: 608, w: 112, h: 46 },
   },
 ];
@@ -217,6 +235,7 @@ const projModal = document.getElementById('projModal');
 const pmBadge = document.getElementById('pmBadge');
 const pmTitle = document.getElementById('pmTitle');
 const pmDesc = document.getElementById('pmDesc');
+const pmLinks = document.getElementById('pmLinks');
 const pmPaths = document.getElementById('pmPaths');
 const pmNote = document.getElementById('pmNote');
 
@@ -224,10 +243,13 @@ function openProjectModal(room) {
   pmBadge.textContent = room.badge || 'PROYECTO LOCAL';
   pmTitle.textContent = room.name;
   pmDesc.textContent = room.desc;
+  pmLinks.innerHTML = (room.liveLinks || [])
+    .map((l) => `<a href="${l.href}" target="_blank" rel="noopener" class="pm-open">${l.label}</a>`)
+    .join('');
   pmPaths.innerHTML = (room.paths || [])
     .map((p) => `<div class="pm-item"><code>${p}</code><button type="button" class="pm-copy" data-path="${p.replace(/"/g, '&quot;')}">Copiar</button></div>`)
     .join('');
-  pmNote.textContent = `Nota en Obsidian: ${room.note} (dentro de Boveda-Agentes/Proyectos/). Este proyecto corre en tu PC / Docker, no en un sitio público.`;
+  pmNote.textContent = `Nota en Obsidian: ${room.note} (Boveda-Agentes/Proyectos/). Los enlaces localhost solo abren mientras Docker Desktop esté encendido en esta PC.`;
   pmPaths.querySelectorAll('.pm-copy').forEach((btn) => {
     btn.addEventListener('click', () => {
       navigator.clipboard.writeText(btn.dataset.path).then(() => {
@@ -253,7 +275,12 @@ function selectRoom(room) {
   selectedRoom = room;
   insTitle.textContent = room.name;
   insDesc.textContent = `${room.desc} (${room.note})`;
-  if (room.url) {
+  if (room.liveLinks && room.liveLinks.length) {
+    insLink.href = room.liveLinks[0].href;
+    insLink.target = '_blank';
+    insLink.onclick = null;
+    insLink.textContent = room.liveLinks[0].label;
+  } else if (room.url) {
     insLink.href = room.url;
     insLink.target = '_blank';
     insLink.onclick = null;

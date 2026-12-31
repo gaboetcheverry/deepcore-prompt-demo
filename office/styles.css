@@ -215,6 +215,14 @@ a.hub-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
 }
 .modal-panel h3 { font-size: 1.25rem; margin: 0.2rem 0 0.45rem; }
 .modal-panel p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 1rem; }
+.pm-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.pm-open {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: linear-gradient(135deg, #8b5cf6, #2563eb 55%, #06b6d4);
+  color: #fff; text-decoration: none; border-radius: 10px;
+  padding: 0.5rem 0.9rem; font-size: 0.8rem; font-weight: 700;
+}
+.pm-open:hover { filter: brightness(1.08); }
 .pm-list { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.9rem; }
 .pm-item {
   display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
