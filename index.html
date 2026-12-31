@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Core Tech — Arma el sistema de tu negocio con IA</title>
+  <link rel="icon" type="image/png" href="assets/deepcore-icon-transparent.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow-top" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#" class="brand-link" aria-label="Deep Core Tech Inicio">
+      <img src="assets/deepcore-logo-transparent.png" alt="Deep Core Tech — Inteligencia profunda, resultados reales" class="brand-logo" />
+    </a>
+    <nav class="header-actions" aria-label="Navegación principal">
+      <span class="badge-live"><span class="pulse-dot"></span> Prueba gratis · Sin registro</span>
+      <a href="#como-funciona" class="nav-link">¿Cómo funciona?</a>
+      <button type="button" class="btn-outline" id="openPresetsBtn">Ver ejemplos</button>
+    </nav>
+  </header>
+
+  <!-- Main Hero -->
+  <main class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">SISTEMAS WEB + AUTOMATIZACIÓN IA PARA MIPYMES</p>
+      <h1 class="hero-title">
+        Describe tu negocio y ve tu <span class="gradient-text">sistema conectado</span> en segundos
+      </h1>
+      <p class="hero-subtitle">
+        No vendemos páginas sueltas. Conectamos tu web con WhatsApp, pagos en México, agenda, facturación y anuncios para que cierres más ventas todos los días.
+      </p>
+      <div class="try-steps" aria-label="Pasos para probar">
+        <span><strong>1</strong> Elige tu giro o escribe tu idea</span>
+        <span class="try-sep">→</span>
+        <span><strong>2</strong> Mira qué se conecta</span>
+        <span class="try-sep">→</span>
+        <span><strong>3</strong> Recibe tu demo gratis</span>
+      </div>
+    </div>
+
+    <!-- Interactive Stage (Prompt Box + Wires + 8 Integrations) -->
+    <section class="stage" id="interactiveStage" aria-label="Generador interactivo de sistema para MiPyMEs">
+      <div class="stage-glow" id="stageGlow" aria-hidden="true"></div>
+
+      <!-- Prompt Card -->
+      <div class="prompt-card" id="promptCard">
+        <div class="prompt-input-wrap">
+          <label for="promptInput" class="sr-only">Describe el sistema que necesita tu negocio</label>
+          <textarea
+            id="promptInput"
+            rows="3"
+            maxlength="400"
+            placeholder="Por ejemplo: una página para mi barbería con precios, agenda de citas y reservas por WhatsApp."
+          ></textarea>
+          <button type="button" class="btn-clear" id="clearPromptBtn" title="Limpiar texto" aria-label="Limpiar texto" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="prompt-footer">
+          <div class="chips" role="group" aria-label="Categorías más vendidas en MiPyMEs de México">
+            <button type="button" class="chip" data-category="tienda" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Tienda / Catálogo</span>
+            </button>
+            <button type="button" class="chip" data-category="menu" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              <span>Menú y Pedidos</span>
+            </button>
+            <button type="button" class="chip" data-category="agenda" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+              <span>Agenda y Citas</span>
+            </button>
+            <button type="button" class="chip" data-category="sistema" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              <span>Sistema y CFDI</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-cta" id="generateBtn">
+            <span class="btn-cta-label">Ver mi demo gratis</span>
+            <svg class="btn-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Subtle connector pins along bottom edge (populated by JS to align with wires) -->
+        <div class="connector-pins" id="connectorPins" aria-hidden="true"></div>
+      </div>
+
+      <!-- Dynamic SVG Wires Layer -->
+      <svg class="wires-svg" id="wiresSvg" aria-hidden="true"></svg>
+
+      <!-- 8 Integrations Row -->
+      <div class="integrations-grid" id="integrationsGrid">
+        <!-- Rendered by JS from single source of truth -->
+      </div>
+
+      <!-- Active Status Pill -->
+      <div class="stage-status" id="stageStatus" aria-live="polite">
+        <span id="statusText">Haz clic en una categoría arriba o escribe tu negocio para ver qué integraciones te convienen</span>
+      </div>
+    </section>
+
+    <!-- Value Strip (Customer-facing 3 steps) -->
+    <section class="how-section" id="como-funciona">
+      <div class="how-card">
+        <span class="how-num">01</span>
+        <h3>Cuéntanos qué vende tu negocio</h3>
+        <p>Sin tecnicismos ni formularios largos. Escribe a qué te dedicas y qué quieres mejorar: más citas, pedidos o cobros.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-num">02</span>
+        <h3>Descubre tus herramientas conectadas</h3>
+        <p>Al instante ves cómo tu página se conecta con WhatsApp, Mercado Pago, SPEI, Google Maps, Calendar o facturación CFDI.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-num">03</span>
+        <h3>Recibe tu demo y lánzalo</h3>
+        <p>Pide tu vista previa gratis por WhatsApp, revisa las opciones de plan y pon tu negocio a vender 24/7.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/deepcore-logo-transparent.png" alt="Deep Core Tech" class="footer-logo" />
+      <p>Inteligencia profunda, resultados reales · <a href="https://deepcore.mx" target="_blank" rel="noopener">deepcore.mx</a></p>
+    </div>
+    <p class="footer-note">Sistemas web y automatización con IA para negocios en México.</p>
+  </footer>
+
+  <!-- Interactive Demo / Blueprint Modal -->
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar ventana">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-brand-row">
+          <img src="assets/deepcore-icon-transparent.png" alt="DC" class="modal-icon" />
+          <span class="modal-badge" id="modalCategoryBadge">Agenda y Citas</span>
+        </div>
+        <h2 id="modalTitle">Propuesta instantánea para tu negocio</h2>
+        <p class="modal-prompt-quote" id="modalPromptQuote"></p>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-col">
+          <h3 class="modal-section-title">Módulos incluidos en tu demo</h3>
+          <ul class="modules-list" id="modalModulesList"></ul>
+
+          <h3 class="modal-section-title" style="margin-top: 1.25rem;">Integraciones conectadas</h3>
+          <div class="modal-integrations" id="modalIntegrations"></div>
+        </div>
+
+        <div class="modal-col">
+          <h3 class="modal-section-title">Vista previa de tu sistema</h3>
+          <div class="mini-preview" id="miniPreview">
+            <!-- Dynamic mini mockup rendered by JS -->
+          </div>
+
+          <div class="lead-box">
+            <div class="lead-grid">
+              <div>
+                <label for="leadNameInput">¿Cómo se llama tu negocio?</label>
+                <input type="text" id="leadNameInput" placeholder="Ej. Barbería El Rey, Tacos Don Pepe..." />
+              </div>
+              <div>
+                <label for="leadPhoneInput">Tu WhatsApp (10 dígitos)</label>
+                <input type="tel" id="leadPhoneInput" inputmode="numeric" maxlength="12" placeholder="Ej. 461 123 4567" />
+              </div>
+            </div>
+            <button type="button" class="btn-whatsapp" id="sendWhatsAppBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.76.46 3.48 1.33 4.99L2 22l5.12-1.34a9.97 9.97 0 0 0 4.92 1.29h.01c5.52 0 10.01-4.49 10.01-10.02C22.06 6.49 17.57 2 12.04 2Z"/></svg>
+              Recibir demo y cotización por WhatsApp
+            </button>
+            <button type="button" class="btn-test-wa" id="testOwnWhatsAppBtn" disabled>
+              Probar botón en mi propio WhatsApp →
+            </button>
+            <p class="lead-hint">Al escribir tu número, también puedes probar al instante cómo recibirías los pedidos de tus clientes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-strip">
+        <div class="price-tier">
+          <span class="tier-name">Presencia</span>
+          <strong>Web + WhatsApp + Maps</strong>
+          <small>Ideal para empezar a recibir clientes locales</small>
+        </div>
+        <div class="price-tier featured">
+          <span class="tier-badge">Más vendido</span>
+          <span class="tier-name">Ventas</span>
+          <strong>+ Catálogo / Agenda + Pagos</strong>
+          <small>Mercado Pago, SPEI, Calendar y Pixel</small>
+        </div>
+        <div class="price-tier">
+          <span class="tier-name">Automatización IA</span>
+          <strong>+ Bot 24/7 + CFDI + CRM</strong>
+          <small>Atiende, cobra y da seguimiento en automático</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Presets Quick Modal -->
+  <div class="modal-backdrop" id="presetsModal" role="dialog" aria-modal="true" aria-labelledby="presetsTitle" hidden>
+    <div class="modal-panel modal-panel-sm">
+      <button type="button" class="modal-close" id="closePresetsBtn" aria-label="Cerrar ejemplos">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <h2 id="presetsTitle" style="margin-bottom: 0.35rem;">Elige un ejemplo de negocio</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">Toca el giro más parecido al tuyo para ver al instante qué herramientas se conectan.</p>
+      <div class="presets-list" id="presetsList"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
