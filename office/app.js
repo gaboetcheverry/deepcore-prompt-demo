@@ -1,19 +1,18 @@
-// Deep Core Tech — Full Ecosystem Pixel-Art Virtual AI Agent Office (9 Rooms · 6 Agents)
-const canvas = document.getElementById('officeCanvas');
-const ctx = canvas.getContext('2d');
-
+// Deep Core Tech — 3D Visual AI Agent Office (using real isometric room & agent PNG assets)
 const ROOMS = [
   {
     id: 'eduia360',
     name: 'Ecosistema EduIA 360',
-    x: 40, y: 34, w: 310, h: 190,
-    floor: '#e8f0fe', tile: '#dae6fc', accent: '#2563eb',
+    sub: 'Twenty CRM · n8n · 3DLab',
+    img: 'assets/areas/ecosistema-eduia-360.png',
+    accent: '#2563eb',
+    badge: 'DOCKER · :3020',
+    badgeCls: 'docker',
     url: 'http://localhost:3020',
     liveLinks: [
       { label: 'Abrir Twenty CRM (:3020) →', href: 'http://localhost:3020' },
       { label: 'Abrir n8n EduIA (:5678) →', href: 'http://localhost:5678' },
     ],
-    badge: 'DOCKER · :3020 / :5678',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_Diagnostico_Inteligente_v1.0.0',
       'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_3DLab',
@@ -23,18 +22,19 @@ const ROOMS = [
     ],
     note: '[[Ecosistema EduIA 360]]',
     desc: 'Diagnóstico Inteligente, 3DLab, WebAR, OpenUltron, Twenty CRM y n8n activos en Docker.',
-    desk: { x: 120, y: 98, w: 130, h: 40 },
   },
   {
     id: 'jarvis',
     name: 'JARVIS & AIOS 360',
-    x: 385, y: 34, w: 310, h: 190,
-    floor: '#f1ebfe', tile: '#e4d9fc', accent: '#7c3aed',
+    sub: 'Núcleo multi-agente · n8n',
+    img: 'assets/areas/jarvis-aios-360.png',
+    accent: '#8b5cf6',
+    badge: 'DOCKER · :5678',
+    badgeCls: 'docker',
     url: 'http://localhost:5678',
     liveLinks: [
       { label: 'Abrir n8n Flujos (:5678) →', href: 'http://localhost:5678' },
     ],
-    badge: 'LOCAL · MULTI-AGENTE (:5678)',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\j.a.r.v.y.s.-ai-assistant',
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Documentos\\AIOS360_n8n_Chat_Integration',
@@ -42,19 +42,20 @@ const ROOMS = [
     ],
     note: '[[JARVIS y AIOS 360]]',
     desc: 'Asistente JARVIS, AIOS 360, integración n8n/chat y contrato de interoperabilidad con Hermes.',
-    desk: { x: 470, y: 98, w: 130, h: 40 },
   },
   {
     id: 'prospector',
     name: 'CRM Prospector Plus',
-    x: 730, y: 34, w: 310, h: 190,
-    floor: '#fef3e6', tile: '#fce6cc', accent: '#ea580c',
+    sub: 'Prospección · Twenty CRM',
+    img: 'assets/areas/crm-prospector-plus.png',
+    accent: '#f97316',
+    badge: 'DOCKER · :3020',
+    badgeCls: 'docker',
     url: 'http://localhost:3020',
     liveLinks: [
       { label: 'Abrir Twenty CRM (:3020) →', href: 'http://localhost:3020' },
       { label: 'Abrir Vocero CRM (:3050) →', href: 'http://127.0.0.1:3050' },
     ],
-    badge: 'DOCKER · :3020 / :3050',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Documents\\Agente prospección plus',
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Agente-Prospeccion-DEMO-EduIA360',
@@ -62,40 +63,44 @@ const ROOMS = [
     ],
     note: '[[CRM Prospector Plus]]',
     desc: 'Agente prospección plus, demos sectoriales (EduIA 360, ETECME) y CRM Twenty en Docker.',
-    desk: { x: 815, y: 98, w: 130, h: 40 },
   },
-  // Row 2 (Flagship Web & Identity)
   {
     id: 'mipyme',
     name: 'Demo MiPyME & Studio',
-    x: 40, y: 285, w: 310, h: 190,
-    floor: '#e6f6fa', tile: '#d4eef5', accent: '#06b6d4',
+    sub: 'Constructor en vivo · 8 apps MX',
+    img: 'assets/areas/demo-mipyme-studio.png',
+    accent: '#06b6d4',
+    badge: '● EN VIVO',
+    badgeCls: 'live',
     url: '../studio/',
     note: '[[Deep Core Tech Demo MiPyME]]',
     desc: 'Landing interactiva con 4 categorías, 8 integraciones de México, WhatsApp por cliente y Studio en vivo.',
-    desk: { x: 120, y: 349, w: 130, h: 40 },
   },
   {
     id: 'avatar3d',
     name: 'Avatar Bot 3D Lab',
-    x: 385, y: 285, w: 310, h: 190,
-    floor: '#efeafa', tile: '#e3dbf7', accent: '#8b5cf6',
+    sub: 'Clips 1080p reactivos al cursor',
+    img: 'assets/areas/avatar-bot-3d-lab.png',
+    accent: '#ec4899',
+    badge: '● EN VIVO · 3D',
+    badgeCls: 'live',
     url: '../3d-hero/',
     note: '[[Deep Core Tech Avatar Bot 3D]]',
     desc: 'Hero 3D reactivo al cursor para deepcore.mx con video1.mp4 (derecha) y video2.mp4 (izquierda) en 1080p.',
-    desk: { x: 470, y: 349, w: 130, h: 40 },
   },
   {
     id: 'identity',
     name: 'Digital Identity 360',
-    x: 730, y: 285, w: 310, h: 190,
-    floor: '#e8f5f5', tile: '#d6ebeb', accent: '#0d9488',
+    sub: 'Supabase local · Tarjeta Digital',
+    img: 'assets/areas/digital-identity-360.png',
+    accent: '#14b8a6',
+    badge: 'DOCKER · :54323',
+    badgeCls: 'docker',
     url: 'http://localhost:54323',
     liveLinks: [
       { label: 'Abrir Supabase Studio (:54323) →', href: 'http://localhost:54323' },
       { label: 'Abrir Mailpit (:54324) →', href: 'http://localhost:54324' },
     ],
-    badge: 'DOCKER · SUPABASE (:54323)',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Documents\\DigitalIdentity360',
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Tarjeta digital',
@@ -103,40 +108,44 @@ const ROOMS = [
     ],
     note: '[[Digital Identity 360]]',
     desc: 'Identidad y Tarjeta Digital 360 respaldada por Supabase local (auth, storage y PostgreSQL).',
-    desk: { x: 815, y: 349, w: 130, h: 40 },
   },
-  // Row 3 (Clients, Ads & Knowledge)
   {
     id: 'desafio',
     name: 'Instituto Desafío (Vocero)',
-    x: 40, y: 536, w: 310, h: 190,
-    floor: '#e7f6ee', tile: '#d4eedf', accent: '#16a34a',
+    sub: 'WhatsApp IA · Kanban 5 etapas',
+    img: 'assets/areas/instituto-desafio-vocero.png',
+    accent: '#22c55e',
+    badge: '● EN VIVO',
+    badgeCls: 'live',
     url: '../instituto-desafio/',
     note: '[[Instituto Desafio Vocero]]',
     desc: 'Sistema de Admisiones por WhatsApp con IA humanista, Kanban de 5 etapas y control humano total.',
-    desk: { x: 120, y: 600, w: 130, h: 40 },
   },
   {
     id: 'metaads',
     name: 'Fábrica Meta Ads',
-    x: 385, y: 536, w: 310, h: 190,
-    floor: '#fdf3e3', tile: '#f8e6c9', accent: '#f59e0b',
+    sub: '3 anuncios A/B · Dashboard CSV',
+    img: 'assets/areas/fabrica-meta-ads.png',
+    accent: '#f59e0b',
+    badge: '● EN VIVO',
+    badgeCls: 'live',
     url: '../meta-ads-factory/',
     note: '[[Fabrica Meta Ads]]',
     desc: 'Lote piloto de 3 anuncios A/B (16:9 y 9:16 con voz dipcór tec) y dashboard CSV con semáforo.',
-    desk: { x: 470, y: 600, w: 130, h: 40 },
   },
   {
     id: 'lounge',
     name: 'Ebook Pro & Lounge',
-    x: 730, y: 536, w: 310, h: 190,
-    floor: '#efe6dc', tile: '#e3d5c6', accent: '#ec4899',
+    sub: 'Cursos · Penpot (:9001) · Café',
+    img: 'assets/areas/ebook-pro-lounge.png',
+    accent: '#a855f7',
+    badge: 'DOCKER · :9001',
+    badgeCls: 'docker',
     url: 'http://localhost:9001',
     liveLinks: [
       { label: 'Abrir Penpot Design (:9001) →', href: 'http://localhost:9001' },
       { label: 'Abrir Vocero CRM (:3050) →', href: 'http://127.0.0.1:3050' },
     ],
-    badge: 'LOCAL · PENPOT (:9001)',
     paths: [
       'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Deploy_Netlify_IA_en_tu_bolsillo',
       'C:\\Users\\Gabriel Etcheverry\\Documents\\Uso ético IA en Educación',
@@ -145,7 +154,6 @@ const ROOMS = [
     ],
     note: '[[Ebook Pro e IA en tu Bolsillo]]',
     desc: 'IA en tu Bolsillo, Ebook Pro, Cursos-Talleres, Penpot Design y zona de café para agentes.',
-    desk: { x: 825, y: 608, w: 112, h: 46 },
   },
 ];
 
@@ -154,10 +162,9 @@ const AGENTS = [
     id: 'antigravity',
     name: 'Antigravity',
     role: 'Principal · Local',
+    img: 'assets/agentes/antigravity.png',
     color: '#8b5cf6',
-    badge: 'A',
     homeRoom: 'mipyme',
-    x: 185, y: 413, tx: 185, ty: 413,
     tasks: ['Editando studio/app.js', 'Desplegando GitHub Pages', 'Revisando 3d-hero/'],
     taskIdx: 0,
   },
@@ -165,10 +172,9 @@ const AGENTS = [
     id: 'hermes',
     name: 'Hermes',
     role: 'Nemotron 3.5 · 24/7',
+    img: 'assets/agentes/hermes.png',
     color: '#f59e0b',
-    badge: 'H',
     homeRoom: 'avatar3d',
-    x: 535, y: 413, tx: 535, ty: 413,
     tasks: ['Escribiendo relevo-hermes.md', 'Leyendo protocolo.md', 'Sincronizando bóveda'],
     taskIdx: 0,
   },
@@ -176,10 +182,9 @@ const AGENTS = [
     id: 'jarvis',
     name: 'JARVIS',
     role: 'AIOS 360 · n8n',
-    color: '#7c3aed',
-    badge: 'J',
+    img: 'assets/agentes/jarvis.png',
+    color: '#a855f7',
     homeRoom: 'jarvis',
-    x: 535, y: 162, tx: 535, ty: 162,
     tasks: ['Orquestando AIOS 360', 'Conectando flujos n8n', 'Revisando contrato MCP'],
     taskIdx: 0,
   },
@@ -187,10 +192,9 @@ const AGENTS = [
     id: 'prospector',
     name: 'Prospector',
     role: 'CRM Plus · Twenty',
-    color: '#ea580c',
-    badge: 'P',
+    img: 'assets/agentes/prospector.png',
+    color: '#f97316',
     homeRoom: 'prospector',
-    x: 880, y: 162, tx: 880, ty: 162,
     tasks: ['Prospectando MiPyMEs', 'Actualizando Twenty CRM', 'Preparando demo ETECME'],
     taskIdx: 0,
   },
@@ -198,10 +202,9 @@ const AGENTS = [
     id: 'vocero',
     name: 'Vocero IA',
     role: 'Admisiones · Desafío',
-    color: '#16a34a',
-    badge: 'V',
+    img: 'assets/agentes/vocero-ia.png',
+    color: '#22c55e',
     homeRoom: 'desafio',
-    x: 185, y: 664, tx: 185, ty: 664,
     tasks: ['Calificando aspirante', 'Escalando duda de beca', 'Agendando sesión'],
     taskIdx: 0,
   },
@@ -209,10 +212,9 @@ const AGENTS = [
     id: 'eduia',
     name: 'EduIA 360',
     role: 'Ebook Pro · Cursos',
-    color: '#2563eb',
-    badge: 'E',
+    img: 'assets/agentes/eduia-360.png',
+    color: '#3b82f6',
     homeRoom: 'eduia360',
-    x: 185, y: 162, tx: 185, ty: 162,
     tasks: ['Actualizando Diagnóstico', 'Publicando IA en Bolsillo', 'Revisando 3DLab'],
     taskIdx: 0,
   },
@@ -221,16 +223,18 @@ const AGENTS = [
 let selectedRoom = ROOMS[0];
 let selectedAgentId = 'antigravity';
 let coffeeMode = false;
-let t = 0;
 
+const roomsGrid = document.getElementById('roomsGrid');
+const agentList = document.getElementById('agentList');
+const searchInput = document.getElementById('searchInput');
+const statWorking = document.getElementById('statWorking');
+const liveLog = document.getElementById('liveLog');
+const insBotImg = document.getElementById('insBotImg');
 const insTitle = document.getElementById('insTitle');
 const insDesc = document.getElementById('insDesc');
 const insLink = document.getElementById('insLink');
-const statWorking = document.getElementById('statWorking');
-const liveLog = document.getElementById('liveLog');
-const agentList = document.getElementById('agentList');
-const searchInput = document.getElementById('searchInput');
 
+// Modal refs
 const projModal = document.getElementById('projModal');
 const pmBadge = document.getElementById('pmBadge');
 const pmTitle = document.getElementById('pmTitle');
@@ -249,7 +253,7 @@ function openProjectModal(room) {
   pmPaths.innerHTML = (room.paths || [])
     .map((p) => `<div class="pm-item"><code>${p}</code><button type="button" class="pm-copy" data-path="${p.replace(/"/g, '&quot;')}">Copiar</button></div>`)
     .join('');
-  pmNote.textContent = `Nota en Obsidian: ${room.note} (Boveda-Agentes/Proyectos/). Los enlaces localhost solo abren mientras Docker Desktop esté encendido en esta PC.`;
+  pmNote.textContent = `Nota en Obsidian: ${room.note} (Boveda-Agentes/Proyectos/). Los enlaces localhost abren mientras Docker Desktop esté encendido.`;
   pmPaths.querySelectorAll('.pm-copy').forEach((btn) => {
     btn.addEventListener('click', () => {
       navigator.clipboard.writeText(btn.dataset.path).then(() => {
@@ -275,25 +279,62 @@ function selectRoom(room) {
   selectedRoom = room;
   insTitle.textContent = room.name;
   insDesc.textContent = `${room.desc} (${room.note})`;
+  insBotImg.src = room.id === 'avatar3d' ? '../3d-hero/assets/avatar-neutral.png' : room.img;
   if (room.liveLinks && room.liveLinks.length) {
     insLink.href = room.liveLinks[0].href;
     insLink.target = '_blank';
     insLink.onclick = null;
     insLink.textContent = room.liveLinks[0].label;
-  } else if (room.url) {
+  } else {
     insLink.href = room.url;
     insLink.target = '_blank';
     insLink.onclick = null;
     insLink.textContent = 'Abrir proyecto en vivo →';
-  } else {
-    insLink.href = '#';
-    insLink.target = '_self';
-    insLink.textContent = 'Ver rutas y Docker →';
-    insLink.onclick = (e) => {
-      e.preventDefault();
-      openProjectModal(room);
-    };
   }
+  renderRooms();
+}
+
+function renderRooms() {
+  roomsGrid.innerHTML = ROOMS.map((r) => {
+    const here = AGENTS.filter((a) => (coffeeMode ? 'lounge' : a.homeRoom) === r.id);
+    const dockHtml = here
+      .map(
+        (a) => `
+        <div class="dock-agent" style="--ag-color:${a.color}" title="${a.name}: ${coffeeMode ? 'Pausa de café' : a.tasks[a.taskIdx]}">
+          <img src="${a.img}" alt="${a.name}" />
+          <span>${coffeeMode ? a.name : a.tasks[a.taskIdx]}</span>
+        </div>`
+      )
+      .join('');
+
+    return `
+      <button type="button" class="room-card ${selectedRoom.id === r.id ? 'is-selected' : ''}" data-room="${r.id}" style="--room-accent:${r.accent}">
+        <div class="room-media">
+          <img src="${r.img}" alt="${r.name}" class="room-photo" loading="lazy" />
+          <span class="room-badge ${r.badgeCls}">${r.badge}</span>
+          <div class="room-agents-dock">${dockHtml}</div>
+        </div>
+        <div class="room-body">
+          <div>
+            <strong>${r.name}</strong>
+            <small>${r.sub}</small>
+          </div>
+          <span class="room-arrow">→</span>
+        </div>
+      </button>`;
+  }).join('');
+
+  roomsGrid.querySelectorAll('.room-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const r = ROOMS.find((rm) => rm.id === card.dataset.room);
+      if (!r) return;
+      selectRoom(r);
+      liveLog.textContent = `● Sala activa: ${r.name}`;
+      if (r.paths) {
+        openProjectModal(r);
+      }
+    });
+  });
 }
 
 function renderSidebar() {
@@ -308,7 +349,7 @@ function renderSidebar() {
       const statusText = coffeeMode ? 'Pausa en Ebook & Lounge' : a.tasks[a.taskIdx];
       return `
         <button type="button" class="agent-card ${selectedAgentId === a.id ? 'is-selected' : ''}" data-ag="${a.id}">
-          <span class="ag-avatar" style="background:${a.color}">${a.badge}</span>
+          <img src="${a.img}" alt="${a.name}" class="ag-img" />
           <span class="ag-info">
             <strong>${a.name}</strong>
             <small>${statusText}</small>
@@ -339,24 +380,15 @@ workModeBtn.addEventListener('click', () => {
   coffeeMode = false;
   workModeBtn.classList.add('is-active');
   coffeeBtn.classList.remove('is-active');
-  AGENTS.forEach((a) => {
-    const r = ROOMS.find((rm) => rm.id === a.homeRoom);
-    a.tx = r.desk.x + r.desk.w / 2;
-    a.ty = r.desk.y + r.desk.h + 24;
-  });
   liveLog.textContent = '● 6 agentes activos en 9 salas';
   renderSidebar();
+  renderRooms();
 });
 
 coffeeBtn.addEventListener('click', () => {
   coffeeMode = true;
   coffeeBtn.classList.add('is-active');
   workModeBtn.classList.remove('is-active');
-  const spots = [
-    { x: 785, y: 590 }, { x: 865, y: 582 }, { x: 950, y: 592 },
-    { x: 790, y: 690 }, { x: 880, y: 692 }, { x: 965, y: 688 },
-  ];
-  AGENTS.forEach((a, i) => { a.tx = spots[i].x; a.ty = spots[i].y; });
   selectRoom(ROOMS.find((r) => r.id === 'lounge'));
   liveLog.textContent = '☕ Pausa de café en Lounge';
   renderSidebar();
@@ -364,134 +396,12 @@ coffeeBtn.addEventListener('click', () => {
 
 searchInput.addEventListener('input', renderSidebar);
 
-canvas.addEventListener('click', (e) => {
-  const rect = canvas.getBoundingClientRect();
-  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
-  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
-  const hit = ROOMS.find((r) => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h);
-  if (hit) {
-    selectRoom(hit);
-    liveLog.textContent = `● Sala activa: ${hit.name}`;
-  }
-});
-
 setInterval(() => {
   if (coffeeMode) return;
   AGENTS.forEach((a) => { a.taskIdx = (a.taskIdx + 1) % a.tasks.length; });
   renderSidebar();
-}, 4500);
-
-function drawRoundRect(x, y, w, h, r, fill, stroke, lw = 2) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
-}
-
-function drawParkBackground() {
-  ctx.fillStyle = '#1b3529';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#234435';
-  for (let gx = 20; gx < canvas.width; gx += 52) {
-    for (let gy = 20; gy < canvas.height; gy += 52) {
-      ctx.fillRect(gx, gy, 6, 4);
-    }
-  }
-  // Two sleek hallways connecting the 3 rows of rooms
-  [224, 475].forEach((hy) => {
-    ctx.fillStyle = '#cbd5e1';
-    ctx.fillRect(40, hy, 1000, 61);
-    ctx.fillStyle = '#b4c2d4';
-    ctx.fillRect(40, hy + 28, 1000, 5);
-  });
-}
-
-function drawRoom(r) {
-  const isSel = selectedRoom && selectedRoom.id === r.id;
-  ctx.fillStyle = r.floor;
-  ctx.fillRect(r.x, r.y, r.w, r.h);
-
-  ctx.fillStyle = r.tile;
-  for (let tx = r.x; tx < r.x + r.w; tx += 26) {
-    for (let ty = r.y; ty < r.y + r.h; ty += 26) {
-      if (((tx + ty) / 26) % 2 === 0) ctx.fillRect(tx, ty, 26, 26);
-    }
-  }
-
-  ctx.strokeStyle = isSel ? r.accent : '#1e293b';
-  ctx.lineWidth = isSel ? 5 : 3.5;
-  ctx.strokeRect(r.x, r.y, r.w, r.h);
-
-  drawRoundRect(r.x + r.w / 2 - 106, r.y - 13, 212, 24, 7, '#0f172a', r.accent, 2);
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 11px Inter, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(r.name, r.x + r.w / 2, r.y + 3);
-
-  // Furniture
-  if (r.id === 'lounge') {
-    drawRoundRect(r.desk.x, r.desk.y, r.desk.w, r.desk.h, 6, '#0ea5e9', '#0f172a', 2);
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(r.desk.x + r.desk.w / 2, r.desk.y); ctx.lineTo(r.desk.x + r.desk.w / 2, r.desk.y + r.desk.h); ctx.stroke();
-    drawRoundRect(r.x + 22, r.y + 36, 76, 26, 7, '#8b5cf6', '#1e1b4b', 2);
-  } else {
-    drawRoundRect(r.desk.x, r.desk.y, r.desk.w, r.desk.h, 6, '#8d6e63', '#4e342e', 2);
-    drawRoundRect(r.desk.x + r.desk.w / 2 - 20, r.desk.y + 6, 40, 16, 4, '#0f172a', r.accent, 2);
-    ctx.fillStyle = r.accent;
-    ctx.fillRect(r.desk.x + r.desk.w / 2 - 14, r.desk.y + 9, 28, 10);
-  }
-
-  // Plant
-  ctx.fillStyle = '#7c5338';
-  ctx.fillRect(r.x + r.w - 28, r.y + 22, 14, 12);
-  ctx.fillStyle = '#15803d';
-  ctx.beginPath(); ctx.arc(r.x + r.w - 21, r.y + 18, 10, 0, Math.PI * 2); ctx.fill();
-}
-
-function drawAgent(a) {
-  a.x += (a.tx - a.x) * 0.05;
-  a.y += (a.ty - a.y) * 0.05;
-  const bob = Math.sin(t * 4 + a.x * 0.02) * (coffeeMode ? 1.2 : 2.2);
-  const px = a.x;
-  const py = a.y + bob;
-
-  ctx.fillStyle = 'rgba(0,0,0,0.28)';
-  ctx.beginPath(); ctx.ellipse(a.x, a.y + 14, 12, 4.5, 0, 0, Math.PI * 2); ctx.fill();
-
-  drawRoundRect(px - 10, py - 3, 20, 16, 5, a.color, '#0f172a', 2);
-  drawRoundRect(px - 9, py - 21, 18, 18, 5, '#fde68a', '#0f172a', 2);
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(px - 4, py - 14, 2.5, 3.5);
-  ctx.fillRect(px + 1.5, py - 14, 2.5, 3.5);
-
-  if (selectedAgentId === a.id) {
-    ctx.strokeStyle = '#06b6d4';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.ellipse(a.x, a.y + 14, 18, 7, 0, 0, Math.PI * 2); ctx.stroke();
-  }
-
-  drawRoundRect(px - 36, py + 15, 72, 15, 5, '#0f172a', a.color, 1.5);
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 9.5px Inter, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(a.name, px, py + 26);
-
-  const msg = coffeeMode ? '☕ Pausa' : a.tasks[a.taskIdx];
-  ctx.font = '600 9.5px Inter, sans-serif';
-  const tw = Math.min(180, ctx.measureText(msg).width + 16);
-  drawRoundRect(px - tw / 2, py - 44, tw, 18, 7, '#ffffff', '#0f172a', 1.4);
-  ctx.fillStyle = '#0f172a';
-  ctx.fillText(msg, px, py - 32);
-}
-
-function loop() {
-  t += 0.04;
-  drawParkBackground();
-  ROOMS.forEach(drawRoom);
-  AGENTS.forEach(drawAgent);
-  requestAnimationFrame(loop);
-}
+  renderRooms();
+}, 4800);
 
 selectRoom(ROOMS[0]);
 renderSidebar();
-loop();

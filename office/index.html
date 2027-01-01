@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deep Core Tech — Oficina Virtual de Agentes IA</title>
+  <title>Deep Core Tech — Oficina Virtual 3D de Agentes IA</title>
   <link rel="icon" type="image/png" href="../assets/deepcore-icon-transparent.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,32 +11,32 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top HUD Bar (Habblaud-inspired with Deep Core Tech brand) -->
+  <!-- Top HUD Bar -->
   <header class="hud-top">
     <div class="hud-left">
       <a href="../" class="brand" aria-label="Deep Core Tech">
         <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech" />
       </a>
-      <span class="badge-mode"><span class="dot-live"></span> Oficina Virtual · Simulación</span>
+      <span class="badge-mode"><span class="dot-live"></span> Panel 3D · Ecosistema</span>
     </div>
 
     <div class="hud-stats">
       <div class="stat"><strong id="statRooms">9</strong><span>salas</span></div>
       <div class="stat"><strong id="statAgents">6</strong><span>agentes</span></div>
-      <div class="stat green"><strong id="statWorking">6</strong><span>trabajando</span></div>
+      <div class="stat green"><strong id="statWorking">6</strong><span>activos</span></div>
       <div class="stat cyan"><strong>OK</strong><span>bóveda</span></div>
     </div>
 
     <div class="hud-engines">
       <div class="engine-pill antigravity">
-        <span class="eng-dot">A</span>
+        <img src="assets/agentes/antigravity.png" alt="Antigravity" class="eng-img" />
         <div>
           <strong>Antigravity</strong>
           <small>Local · Skills activas</small>
         </div>
       </div>
       <div class="engine-pill hermes">
-        <span class="eng-dot">H</span>
+        <img src="assets/agentes/hermes.png" alt="Hermes" class="eng-img" />
         <div>
           <strong>Hermes</strong>
           <small>Nemotron 3.5 · 24/7</small>
@@ -62,31 +62,30 @@
 
       <div class="room-inspector" id="roomInspector">
         <div class="ins-avatar-row">
-          <img src="../3d-hero/assets/avatar-neutral.png" alt="Avatar Bot Deep Core Tech" class="ins-bot-img" id="insBotImg" />
+          <img src="assets/areas/ecosistema-eduia-360.png" alt="Sala seleccionada" class="ins-bot-img" id="insBotImg" />
           <div>
             <span class="ins-tag" id="insTag">SALA SELECCIONADA</span>
             <strong id="insTitle">Ecosistema EduIA 360</strong>
           </div>
         </div>
-        <p id="insDesc">Haz clic en cualquier sala del mapa o en un agente para ver su enlace en vivo y nota en Obsidian.</p>
+        <p id="insDesc">Haz clic en cualquier sala del mapa o en un agente para abrir su app en vivo, puertos Docker o nota en Obsidian.</p>
         <div class="ins-actions">
-          <a href="../3d-hero/" target="_blank" rel="noopener" class="ins-link" id="insLink">Abrir proyecto en vivo →</a>
+          <a href="http://localhost:3020" target="_blank" rel="noopener" class="ins-link" id="insLink">Abrir Twenty CRM (:3020) →</a>
           <a href="../3d-hero/" target="_blank" rel="noopener" class="ins-bot-link">Ver Avatar Bot 3D</a>
         </div>
       </div>
     </aside>
 
-    <!-- Main Pixel-Art Office Canvas -->
+    <!-- Main 3D Isometric Rooms Grid -->
     <main class="office-wrap">
-      <div class="canvas-shell">
-        <canvas id="officeCanvas" width="1080" height="760" aria-label="Mapa animado de la oficina virtual de Deep Core Tech"></canvas>
-      </div>
+      <div class="rooms-grid" id="roomsGrid" aria-label="Salas 3D de Deep Core Tech"></div>
+
       <div class="canvas-footer">
-        <span>Haz clic en una sala para abrir su proyecto · Memoria sincronizada con <code>Boveda-Agentes</code></span>
+        <span>Haz clic en cualquier sala para abrir su proyecto · Memoria en <code>Boveda-Agentes</code></span>
         <span id="liveLog">● 6 agentes activos en 9 salas</span>
       </div>
 
-      <!-- Complete Clickable Ecosystem Hub (Public + Local/Docker + Avatar Bot + Videos) -->
+      <!-- Complete Clickable Ecosystem Hub -->
       <section class="hub-grid-wrap" aria-label="Directorio completo de proyectos">
         <div class="hub-head">
           <h3>Todos tus proyectos en un solo lugar</h3>
