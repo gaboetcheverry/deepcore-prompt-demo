@@ -1,68 +1,63 @@
-// Deep Core Tech — 3D Visual AI Agent Office (using real isometric room & agent PNG assets)
+// Deep Core Tech — Public Interactive 3D AI Agent Office (LinkedIn Showcase)
+const SIMULATORS_URL = 'https://gemini.google.com/share/300099af0029?skid=6edef762-f871-4094-a4b6-d38bb975ea3b';
+
 const ROOMS = [
   {
     id: 'eduia360',
     name: 'Ecosistema EduIA 360',
-    sub: 'Twenty CRM · n8n · 3DLab',
+    sub: 'Diagnóstico · CRM · Labs 3D',
     img: 'assets/areas/ecosistema-eduia-360.png',
     accent: '#2563eb',
-    badge: 'DOCKER · :3020',
-    badgeCls: 'docker',
-    url: 'http://localhost:3020',
+    badge: 'SOLUCIÓN IA',
+    badgeCls: 'sol',
+    desc: 'Plataforma integral para educación e instituciones: diagnóstico inteligente de competencias en IA, laboratorios interactivos y gestión comercial.',
+    features: [
+      'Diagnóstico inteligente de adopción de IA para equipos y docentes',
+      'Laboratorios virtuales 3D y experiencias de aprendizaje interactivo',
+      'Automatización de seguimiento y atención a interesados',
+      'Alineado a estándares de gobernanza y uso ético de IA',
+    ],
     liveLinks: [
-      { label: 'Abrir Twenty CRM (:3020) →', href: 'http://localhost:3020' },
-      { label: 'Abrir n8n EduIA (:5678) →', href: 'http://localhost:5678' },
+      { label: 'Probar Simuladores IA →', href: SIMULATORS_URL },
     ],
-    paths: [
-      'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_Diagnostico_Inteligente_v1.0.0',
-      'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_3DLab',
-      'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_WebAR',
-      'C:\\Users\\Gabriel Etcheverry\\Documents\\EduIA360_TwentyCRM',
-      'Docker: eduia360-twenty-* · eduia360-n8n',
-    ],
-    note: '[[Ecosistema EduIA 360]]',
-    desc: 'Diagnóstico Inteligente, 3DLab, WebAR, OpenUltron, Twenty CRM y n8n activos en Docker.',
   },
   {
     id: 'jarvis',
     name: 'JARVIS & AIOS 360',
-    sub: 'Núcleo multi-agente · n8n',
+    sub: 'Orquestación multi-agente',
     img: 'assets/areas/jarvis-aios-360.png',
     accent: '#8b5cf6',
-    badge: 'DOCKER · :5678',
-    badgeCls: 'docker',
-    url: 'http://localhost:5678',
+    badge: 'SOLUCIÓN IA',
+    badgeCls: 'sol',
+    desc: 'Arquitectura empresarial multi-agente que coordina modelos, conocimiento institucional, flujos automatizados y control humano.',
+    features: [
+      'Enrutamiento inteligente de modelos según costo, calidad y velocidad',
+      'Integración segura con herramientas de negocio y flujos automatizados',
+      'Observabilidad, trazabilidad y supervisión humana (HITL)',
+      'Base de conocimiento centralizada con privacidad de datos',
+    ],
     liveLinks: [
-      { label: 'Abrir n8n Flujos (:5678) →', href: 'http://localhost:5678' },
+      { label: 'Ver Simuladores IA →', href: SIMULATORS_URL },
     ],
-    paths: [
-      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\j.a.r.v.y.s.-ai-assistant',
-      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Documentos\\AIOS360_n8n_Chat_Integration',
-      'C:\\Users\\Gabriel Etcheverry\\Documents\\JARVIS_BACKUPS',
-    ],
-    note: '[[JARVIS y AIOS 360]]',
-    desc: 'Asistente JARVIS, AIOS 360, integración n8n/chat y contrato de interoperabilidad con Hermes.',
   },
   {
     id: 'prospector',
     name: 'CRM Prospector Plus',
-    sub: 'Prospección · Twenty CRM',
+    sub: 'Prospección · Calificación IA',
     img: 'assets/areas/crm-prospector-plus.png',
     accent: '#f97316',
-    badge: 'DOCKER · :3020',
-    badgeCls: 'docker',
-    url: 'http://localhost:3020',
+    badge: 'SOLUCIÓN IA',
+    badgeCls: 'sol',
+    desc: 'Sistema comercial automatizado que capta prospectos, califica intención en tiempo real y organiza cada oportunidad en un embudo visual.',
+    features: [
+      'Bandeja centralizada para seguimiento rápido de oportunidades',
+      'Calificación automática de leads con criterios por sector',
+      'Embudo visual Kanban y recordatorios inteligentes',
+      'Escalamiento instantáneo al equipo humano cuando el prospecto avanza',
+    ],
     liveLinks: [
-      { label: 'Abrir Twenty CRM (:3020) →', href: 'http://localhost:3020' },
-      { label: 'Abrir Vocero CRM (:3050) →', href: 'http://127.0.0.1:3050' },
+      { label: 'Probar demo WhatsApp IA →', href: '../instituto-desafio/' },
     ],
-    paths: [
-      'C:\\Users\\Gabriel Etcheverry\\Documents\\Agente prospección plus',
-      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Agente-Prospeccion-DEMO-EduIA360',
-      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Agente-Prospeccion-ETECME',
-    ],
-    note: '[[CRM Prospector Plus]]',
-    desc: 'Agente prospección plus, demos sectoriales (EduIA 360, ETECME) y CRM Twenty en Docker.',
   },
   {
     id: 'mipyme',
@@ -73,87 +68,90 @@ const ROOMS = [
     badge: '● EN VIVO',
     badgeCls: 'live',
     url: '../studio/',
-    note: '[[Deep Core Tech Demo MiPyME]]',
-    desc: 'Landing interactiva con 4 categorías, 8 integraciones de México, WhatsApp por cliente y Studio en vivo.',
+    desc: 'Experiencia interactiva donde cualquier negocio describe su idea y visualiza su sistema web conectado a WhatsApp, pagos, agenda y facturación.',
+    liveLinks: [
+      { label: 'Abrir Studio 3D en vivo →', href: '../studio/' },
+    ],
   },
   {
     id: 'avatar3d',
     name: 'Avatar Bot 3D Lab',
-    sub: 'Clips 1080p reactivos al cursor',
+    sub: 'Experiencia 3D reactiva al cursor',
     img: 'assets/areas/avatar-bot-3d-lab.png',
     accent: '#ec4899',
     badge: '● EN VIVO · 3D',
     badgeCls: 'live',
     url: '../3d-hero/',
-    note: '[[Deep Core Tech Avatar Bot 3D]]',
-    desc: 'Hero 3D reactivo al cursor para deepcore.mx con video1.mp4 (derecha) y video2.mp4 (izquierda) en 1080p.',
+    desc: 'Presentación visual interactiva de Deep Core Tech con animación 3D de alta definición que reacciona en tiempo real al movimiento del usuario.',
+    liveLinks: [
+      { label: 'Abrir Avatar Bot 3D →', href: '../3d-hero/' },
+    ],
   },
   {
     id: 'identity',
     name: 'Digital Identity 360',
-    sub: 'Supabase local · Tarjeta Digital',
+    sub: 'Tarjeta e identidad digital IA',
     img: 'assets/areas/digital-identity-360.png',
     accent: '#14b8a6',
-    badge: 'DOCKER · :54323',
-    badgeCls: 'docker',
-    url: 'http://localhost:54323',
+    badge: 'SOLUCIÓN IA',
+    badgeCls: 'sol',
+    desc: 'Presencia e identidad digital profesional con tarjeta interactiva, enlaces inteligentes y captura directa de contactos.',
+    features: [
+      'Tarjeta digital profesional optimizada para móvil y LinkedIn',
+      'Acceso inmediato a demos, agenda y contacto directo',
+      'Estructura escalable con autenticación y almacenamiento en la nube',
+      'Diseño sobrio enfocado en conversión y confianza',
+    ],
     liveLinks: [
-      { label: 'Abrir Supabase Studio (:54323) →', href: 'http://localhost:54323' },
-      { label: 'Abrir Mailpit (:54324) →', href: 'http://localhost:54324' },
+      { label: 'Ver Demo MiPyME →', href: '../' },
     ],
-    paths: [
-      'C:\\Users\\Gabriel Etcheverry\\Documents\\DigitalIdentity360',
-      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Tarjeta digital',
-      'Docker: supabase_*_digital-identity-360-local',
-    ],
-    note: '[[Digital Identity 360]]',
-    desc: 'Identidad y Tarjeta Digital 360 respaldada por Supabase local (auth, storage y PostgreSQL).',
   },
   {
     id: 'desafio',
-    name: 'Instituto Desafío (Vocero)',
+    name: 'Admisiones IA (Vocero)',
     sub: 'WhatsApp IA · Kanban 5 etapas',
     img: 'assets/areas/instituto-desafio-vocero.png',
     accent: '#22c55e',
     badge: '● EN VIVO',
     badgeCls: 'live',
     url: '../instituto-desafio/',
-    note: '[[Instituto Desafio Vocero]]',
-    desc: 'Sistema de Admisiones por WhatsApp con IA humanista, Kanban de 5 etapas y control humano total.',
+    desc: 'Sistema de admisiones por WhatsApp con asistente humanista, calificación de aspirantes, embudo de 5 etapas y control humano total.',
+    liveLinks: [
+      { label: 'Abrir simulador WhatsApp →', href: '../instituto-desafio/' },
+    ],
   },
   {
     id: 'metaads',
     name: 'Fábrica Meta Ads',
-    sub: '3 anuncios A/B · Dashboard CSV',
+    sub: 'Creativos A/B · Dashboard',
     img: 'assets/areas/fabrica-meta-ads.png',
     accent: '#f59e0b',
     badge: '● EN VIVO',
     badgeCls: 'live',
     url: '../meta-ads-factory/',
-    note: '[[Fabrica Meta Ads]]',
-    desc: 'Lote piloto de 3 anuncios A/B (16:9 y 9:16 con voz dipcór tec) y dashboard CSV con semáforo.',
+    desc: 'Producción ágil de lotes de anuncios en formatos 16:9 y 9:16 con pruebas A/B y tablero visual de rendimiento con semáforo.',
+    liveLinks: [
+      { label: 'Abrir Fábrica Meta Ads →', href: '../meta-ads-factory/' },
+    ],
   },
   {
     id: 'lounge',
     name: 'Ebook Pro & Lounge',
-    sub: 'Cursos · Penpot (:9001) · Café',
+    sub: 'Guías · Talleres · Diseño',
     img: 'assets/areas/ebook-pro-lounge.png',
     accent: '#a855f7',
-    badge: 'DOCKER · :9001',
-    badgeCls: 'docker',
-    url: 'http://localhost:9001',
+    badge: 'SOLUCIÓN IA',
+    badgeCls: 'sol',
+    desc: 'Colección de guías ejecutivas, talleres prácticos sobre inteligencia artificial aplicada y zona creativa para prototipado visual.',
+    features: [
+      'Material ejecutivo listo para capacitación y adopción de IA',
+      'Talleres aplicados enfocados en productividad y resultados medibles',
+      'Prototipado rápido de piezas visuales y contenido multimedia',
+      'Acceso a simuladores interactivos de apoyo al aprendizaje',
+    ],
     liveLinks: [
-      { label: 'Abrir Penpot Design (:9001) →', href: 'http://localhost:9001' },
-      { label: 'Abrir Vocero CRM (:3050) →', href: 'http://127.0.0.1:3050' },
+      { label: 'Abrir Simuladores IA →', href: SIMULATORS_URL },
     ],
-    paths: [
-      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Deploy_Netlify_IA_en_tu_bolsillo',
-      'C:\\Users\\Gabriel Etcheverry\\Documents\\Uso ético IA en Educación',
-      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Desktop\\Agencia IA\\Cursos-Talleres',
-      'C:\\Users\\Gabriel Etcheverry\\Desktop\\etcheverry\\Documentos\\Sitios web pro',
-    ],
-    note: '[[Ebook Pro e IA en tu Bolsillo]]',
-    desc: 'IA en tu Bolsillo, Ebook Pro, Cursos-Talleres, Penpot Design y zona de café para agentes.',
   },
 ];
 
@@ -161,11 +159,11 @@ const AGENTS = [
   {
     id: 'antigravity',
     name: 'Antigravity',
-    role: 'Principal · Local',
+    role: 'Arquitectura · Skills IA',
     img: 'assets/agentes/antigravity.png',
     color: '#8b5cf6',
     homeRoom: 'mipyme',
-    tasks: ['Editando studio/app.js', 'Desplegando GitHub Pages', 'Revisando 3d-hero/'],
+    tasks: ['Optimizando experiencia web', 'Construyendo demos en vivo', 'Conectando integraciones'],
     taskIdx: 0,
   },
   {
@@ -175,47 +173,47 @@ const AGENTS = [
     img: 'assets/agentes/hermes.png',
     color: '#f59e0b',
     homeRoom: 'avatar3d',
-    tasks: ['Escribiendo relevo-hermes.md', 'Leyendo protocolo.md', 'Sincronizando bóveda'],
+    tasks: ['Sincronizando memoria', 'Coordinando agentes', 'Monitoreando operación'],
     taskIdx: 0,
   },
   {
     id: 'jarvis',
     name: 'JARVIS',
-    role: 'AIOS 360 · n8n',
+    role: 'AIOS 360 · Orquestación',
     img: 'assets/agentes/jarvis.png',
     color: '#a855f7',
     homeRoom: 'jarvis',
-    tasks: ['Orquestando AIOS 360', 'Conectando flujos n8n', 'Revisando contrato MCP'],
+    tasks: ['Orquestando AIOS 360', 'Evaluando calidad IA', 'Aplicando gobernanza'],
     taskIdx: 0,
   },
   {
     id: 'prospector',
     name: 'Prospector',
-    role: 'CRM Plus · Twenty',
+    role: 'CRM Plus · Ventas',
     img: 'assets/agentes/prospector.png',
     color: '#f97316',
     homeRoom: 'prospector',
-    tasks: ['Prospectando MiPyMEs', 'Actualizando Twenty CRM', 'Preparando demo ETECME'],
+    tasks: ['Calificando oportunidades', 'Actualizando embudo', 'Preparando seguimientos'],
     taskIdx: 0,
   },
   {
     id: 'vocero',
     name: 'Vocero IA',
-    role: 'Admisiones · Desafío',
+    role: 'Admisiones · WhatsApp',
     img: 'assets/agentes/vocero-ia.png',
     color: '#22c55e',
     homeRoom: 'desafio',
-    tasks: ['Calificando aspirante', 'Escalando duda de beca', 'Agendando sesión'],
+    tasks: ['Atendiendo aspirantes', 'Escalando dudas clave', 'Agendando sesiones'],
     taskIdx: 0,
   },
   {
     id: 'eduia',
     name: 'EduIA 360',
-    role: 'Ebook Pro · Cursos',
+    role: 'Simuladores · Formación',
     img: 'assets/agentes/eduia-360.png',
     color: '#3b82f6',
     homeRoom: 'eduia360',
-    tasks: ['Actualizando Diagnóstico', 'Publicando IA en Bolsillo', 'Revisando 3DLab'],
+    tasks: ['Actualizando diagnósticos', 'Ejecutando simuladores', 'Diseñando talleres'],
     taskIdx: 0,
   },
 ];
@@ -239,29 +237,22 @@ const projModal = document.getElementById('projModal');
 const pmBadge = document.getElementById('pmBadge');
 const pmTitle = document.getElementById('pmTitle');
 const pmDesc = document.getElementById('pmDesc');
+const pmFeatures = document.getElementById('pmFeatures');
 const pmLinks = document.getElementById('pmLinks');
-const pmPaths = document.getElementById('pmPaths');
 const pmNote = document.getElementById('pmNote');
 
 function openProjectModal(room) {
-  pmBadge.textContent = room.badge || 'PROYECTO LOCAL';
+  pmBadge.textContent = room.badge || 'SOLUCIÓN IA';
   pmTitle.textContent = room.name;
   pmDesc.textContent = room.desc;
+  pmFeatures.innerHTML = (room.features || [])
+    .map((f) => `<li>${f}</li>`)
+    .join('');
+  pmFeatures.style.display = room.features && room.features.length ? 'flex' : 'none';
   pmLinks.innerHTML = (room.liveLinks || [])
     .map((l) => `<a href="${l.href}" target="_blank" rel="noopener" class="pm-open">${l.label}</a>`)
     .join('');
-  pmPaths.innerHTML = (room.paths || [])
-    .map((p) => `<div class="pm-item"><code>${p}</code><button type="button" class="pm-copy" data-path="${p.replace(/"/g, '&quot;')}">Copiar</button></div>`)
-    .join('');
-  pmNote.textContent = `Nota en Obsidian: ${room.note} (Boveda-Agentes/Proyectos/). Los enlaces localhost abren mientras Docker Desktop esté encendido.`;
-  pmPaths.querySelectorAll('.pm-copy').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      navigator.clipboard.writeText(btn.dataset.path).then(() => {
-        btn.textContent = '¡Copiado!';
-        setTimeout(() => { btn.textContent = 'Copiar'; }, 1400);
-      });
-    });
-  });
+  pmNote.textContent = 'Implementación personalizada por Deep Core Tech · Arquitectura escalable con control humano y privacidad de datos.';
   projModal.hidden = false;
 }
 
@@ -278,18 +269,18 @@ document.querySelectorAll('[data-modal]').forEach((btn) => {
 function selectRoom(room) {
   selectedRoom = room;
   insTitle.textContent = room.name;
-  insDesc.textContent = `${room.desc} (${room.note})`;
+  insDesc.textContent = room.desc;
   insBotImg.src = room.id === 'avatar3d' ? '../3d-hero/assets/avatar-neutral.png' : room.img;
   if (room.liveLinks && room.liveLinks.length) {
     insLink.href = room.liveLinks[0].href;
     insLink.target = '_blank';
-    insLink.onclick = null;
+    insLink.rel = 'noopener';
     insLink.textContent = room.liveLinks[0].label;
   } else {
-    insLink.href = room.url;
+    insLink.href = SIMULATORS_URL;
     insLink.target = '_blank';
-    insLink.onclick = null;
-    insLink.textContent = 'Abrir proyecto en vivo →';
+    insLink.rel = 'noopener';
+    insLink.textContent = 'Probar Simuladores IA →';
   }
   renderRooms();
 }
@@ -329,9 +320,11 @@ function renderRooms() {
       const r = ROOMS.find((rm) => rm.id === card.dataset.room);
       if (!r) return;
       selectRoom(r);
-      liveLog.textContent = `● Sala activa: ${r.name}`;
-      if (r.paths) {
+      liveLog.textContent = `● Área activa: ${r.name}`;
+      if (r.features) {
         openProjectModal(r);
+      } else if (r.url) {
+        window.open(r.url, '_blank', 'noopener');
       }
     });
   });
@@ -380,7 +373,7 @@ workModeBtn.addEventListener('click', () => {
   coffeeMode = false;
   workModeBtn.classList.add('is-active');
   coffeeBtn.classList.remove('is-active');
-  liveLog.textContent = '● 6 agentes activos en 9 salas';
+  liveLog.textContent = '● 6 agentes activos en 9 áreas';
   renderSidebar();
   renderRooms();
 });

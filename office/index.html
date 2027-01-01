@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deep Core Tech — Oficina Virtual 3D de Agentes IA</title>
+  <title>Deep Core Tech — Ecosistema y Oficina Virtual 3D de Agentes IA</title>
+  <meta name="description" content="Explora el ecosistema interactivo de Deep Core Tech: 9 áreas especializadas, 6 agentes de inteligencia artificial y simuladores en vivo." />
   <link rel="icon" type="image/png" href="../assets/deepcore-icon-transparent.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,16 +16,16 @@
   <header class="hud-top">
     <div class="hud-left">
       <a href="../" class="brand" aria-label="Deep Core Tech">
-        <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech" />
+        <img src="../assets/deepcore-logo-transparent.png" alt="Deep Core Tech — Inteligencia profunda, resultados reales" />
       </a>
-      <span class="badge-mode"><span class="dot-live"></span> Panel 3D · Ecosistema</span>
+      <span class="badge-mode"><span class="dot-live"></span> Demo Interactiva · Ecosistema IA</span>
     </div>
 
     <div class="hud-stats">
-      <div class="stat"><strong id="statRooms">9</strong><span>salas</span></div>
+      <div class="stat"><strong id="statRooms">9</strong><span>áreas</span></div>
       <div class="stat"><strong id="statAgents">6</strong><span>agentes</span></div>
       <div class="stat green"><strong id="statWorking">6</strong><span>activos</span></div>
-      <div class="stat cyan"><strong>OK</strong><span>bóveda</span></div>
+      <div class="stat cyan"><strong>24/7</strong><span>IA</span></div>
     </div>
 
     <div class="hud-engines">
@@ -32,7 +33,7 @@
         <img src="assets/agentes/antigravity.png" alt="Antigravity" class="eng-img" />
         <div>
           <strong>Antigravity</strong>
-          <small>Local · Skills activas</small>
+          <small>Arquitectura · Skills IA</small>
         </div>
       </div>
       <div class="engine-pill hermes">
@@ -50,7 +51,7 @@
     <aside class="sidebar">
       <div class="side-head">
         <h2>Oficina Deep Core</h2>
-        <input type="search" id="searchInput" placeholder="Buscar agente o proyecto..." />
+        <input type="search" id="searchInput" placeholder="Buscar agente o solución..." />
       </div>
 
       <div class="agent-list" id="agentList"></div>
@@ -62,15 +63,15 @@
 
       <div class="room-inspector" id="roomInspector">
         <div class="ins-avatar-row">
-          <img src="assets/areas/ecosistema-eduia-360.png" alt="Sala seleccionada" class="ins-bot-img" id="insBotImg" />
+          <img src="assets/areas/ecosistema-eduia-360.png" alt="Área seleccionada" class="ins-bot-img" id="insBotImg" />
           <div>
-            <span class="ins-tag" id="insTag">SALA SELECCIONADA</span>
+            <span class="ins-tag" id="insTag">ÁREA SELECCIONADA</span>
             <strong id="insTitle">Ecosistema EduIA 360</strong>
           </div>
         </div>
-        <p id="insDesc">Haz clic en cualquier sala del mapa o en un agente para abrir su app en vivo, puertos Docker o nota en Obsidian.</p>
+        <p id="insDesc">Haz clic en cualquier área o agente para conocer cómo funciona cada solución de inteligencia artificial.</p>
         <div class="ins-actions">
-          <a href="http://localhost:3020" target="_blank" rel="noopener" class="ins-link" id="insLink">Abrir Twenty CRM (:3020) →</a>
+          <a href="https://gemini.google.com/share/300099af0029?skid=6edef762-f871-4094-a4b6-d38bb975ea3b" target="_blank" rel="noopener" class="ins-link" id="insLink">Probar Simuladores IA →</a>
           <a href="../3d-hero/" target="_blank" rel="noopener" class="ins-bot-link">Ver Avatar Bot 3D</a>
         </div>
       </div>
@@ -78,18 +79,60 @@
 
     <!-- Main 3D Isometric Rooms Grid -->
     <main class="office-wrap">
-      <div class="rooms-grid" id="roomsGrid" aria-label="Salas 3D de Deep Core Tech"></div>
+      <div class="rooms-grid" id="roomsGrid" aria-label="Áreas 3D de Deep Core Tech"></div>
 
       <div class="canvas-footer">
-        <span>Haz clic en cualquier sala para abrir su proyecto · Memoria en <code>Boveda-Agentes</code></span>
-        <span id="liveLog">● 6 agentes activos en 9 salas</span>
+        <span>Haz clic en cualquier área para ver qué hace · Arquitectura <strong>Deep Core Tech</strong></span>
+        <span id="liveLog">● 6 agentes activos en 9 áreas</span>
       </div>
 
-      <!-- Complete Clickable Ecosystem Hub -->
-      <section class="hub-grid-wrap" aria-label="Directorio completo de proyectos">
+      <!-- New Simulators Section -->
+      <section class="sim-section" id="simuladores" aria-label="Simuladores Interactivos IA">
+        <div class="sim-head">
+          <div>
+            <span class="hub-badge sim">NUEVO · SIMULADORES IA</span>
+            <h3>Simuladores Interactivos</h3>
+            <p>Explora casos prácticos y simula escenarios de inteligencia artificial aplicada para empresas, educación y toma de decisiones.</p>
+          </div>
+          <a
+            href="https://gemini.google.com/share/300099af0029?skid=6edef762-f871-4094-a4b6-d38bb975ea3b"
+            target="_blank"
+            rel="noopener"
+            class="sim-cta"
+          >
+            Abrir Simuladores en Gemini →
+          </a>
+        </div>
+        <div class="sim-cards">
+          <a href="https://gemini.google.com/share/300099af0029?skid=6edef762-f871-4094-a4b6-d38bb975ea3b" target="_blank" rel="noopener" class="sim-card">
+            <span class="sim-icon">🎯</span>
+            <div>
+              <strong>Simulador Interactivo IA</strong>
+              <small>Accede directo a la experiencia compartida en Gemini</small>
+            </div>
+          </a>
+          <a href="../instituto-desafio/" target="_blank" rel="noopener" class="sim-card">
+            <span class="sim-icon">💬</span>
+            <div>
+              <strong>Simulador Admisiones WhatsApp</strong>
+              <small>Flujo de calificación y embudo Kanban de 5 etapas</small>
+            </div>
+          </a>
+          <a href="../" target="_blank" rel="noopener" class="sim-card">
+            <span class="sim-icon">⚡</span>
+            <div>
+              <strong>Simulador Sistema MiPyME</strong>
+              <small>Elige tu giro y conecta 8 integraciones clave</small>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Complete Public Showcase Directory -->
+      <section class="hub-grid-wrap" aria-label="Demos y soluciones en vivo">
         <div class="hub-head">
-          <h3>Todos tus proyectos en un solo lugar</h3>
-          <span>En vivo (GitHub Pages) + Local / Docker</span>
+          <h3>Explora las soluciones y demos en vivo</h3>
+          <span>100% web · Sin instalaciones</span>
         </div>
 
         <div class="hub-grid">
@@ -97,90 +140,90 @@
             <img src="../3d-hero/assets/avatar-neutral.png" alt="Avatar Bot 3D" class="hub-thumb" />
             <div>
               <span class="hub-badge live">EN VIVO · 3D</span>
-              <strong>Avatar Bot 3D (deepcore.mx)</strong>
-              <small>Clips 1080p reactivos al cursor</small>
+              <strong>Avatar Bot 3D (Deep Core Tech)</strong>
+              <small>Experiencia web interactiva reactiva al cursor</small>
             </div>
           </a>
 
           <a href="../" target="_blank" rel="noopener" class="hub-card">
             <span class="hub-badge live">EN VIVO</span>
-            <strong>Demo MiPyME (Prompt + Cables)</strong>
-            <small>4 categorías · 8 integraciones MX</small>
+            <strong>Demo MiPyME (Prompt + Integraciones)</strong>
+            <small>4 categorías · 8 integraciones para México</small>
           </a>
 
           <a href="../studio/" target="_blank" rel="noopener" class="hub-card">
             <span class="hub-badge live">EN VIVO</span>
             <strong>Studio 3D en Vivo</strong>
-            <small>Constructor split-screen + videos</small>
+            <small>Constructor interactivo en pantalla dividida</small>
           </a>
 
           <a href="../instituto-desafio/" target="_blank" rel="noopener" class="hub-card">
             <span class="hub-badge live">EN VIVO</span>
-            <strong>Instituto Desafío (Vocero IA)</strong>
-            <small>Simulador WhatsApp + Kanban 5 etapas</small>
+            <strong>Admisiones IA por WhatsApp</strong>
+            <small>Asistente humanista + Kanban de 5 etapas</small>
           </a>
 
           <a href="../meta-ads-factory/" target="_blank" rel="noopener" class="hub-card">
             <span class="hub-badge live">EN VIVO</span>
             <strong>Fábrica Meta Ads + Dashboard</strong>
-            <small>3 anuncios A/B + CSV semáforo</small>
+            <small>Creativos A/B y tablero de rendimiento</small>
           </a>
 
           <a href="../deepcore-promo-9x16.mp4?v=5" target="_blank" rel="noopener" class="hub-card">
             <span class="hub-badge media">REEL 9:16</span>
-            <strong>Video Promo Vertical (dipcór tec)</strong>
-            <small>19.5 s · voz MX + música 120 BPM</small>
+            <strong>Video Promo Vertical</strong>
+            <small>19.5 s · voz MX · música 120 BPM</small>
           </a>
 
           <a href="../deepcore-promo.mp4?v=5" target="_blank" rel="noopener" class="hub-card">
             <span class="hub-badge media">VIDEO 16:9</span>
-            <strong>Video Promo Horizontal (dipcór tec)</strong>
-            <small>19.5 s · 1280×720 · -14 LUFS</small>
+            <strong>Video Promo Horizontal</strong>
+            <small>19.5 s · HD 1280×720</small>
           </a>
 
-          <button type="button" class="hub-card local-card" data-modal="eduia360">
-            <span class="hub-badge local">DOCKER · :3020 / :5678</span>
+          <button type="button" class="hub-card info-card" data-modal="eduia360">
+            <span class="hub-badge sol">SOLUCIÓN IA</span>
             <strong>Ecosistema EduIA 360</strong>
-            <small>Abrir Twenty CRM, n8n y carpetas →</small>
+            <small>Diagnóstico, CRM y laboratorios →</small>
           </button>
 
-          <button type="button" class="hub-card local-card" data-modal="jarvis">
-            <span class="hub-badge local">DOCKER · :5678</span>
+          <button type="button" class="hub-card info-card" data-modal="jarvis">
+            <span class="hub-badge sol">SOLUCIÓN IA</span>
             <strong>JARVIS &amp; AIOS 360</strong>
-            <small>Abrir n8n y carpetas locales →</small>
+            <small>Orquestación multi-agente empresarial →</small>
           </button>
 
-          <button type="button" class="hub-card local-card" data-modal="prospector">
-            <span class="hub-badge local">DOCKER · :3020</span>
+          <button type="button" class="hub-card info-card" data-modal="prospector">
+            <span class="hub-badge sol">SOLUCIÓN IA</span>
             <strong>CRM Prospector Plus</strong>
-            <small>Abrir Twenty CRM y carpetas →</small>
+            <small>Prospección y seguimiento comercial →</small>
           </button>
 
-          <button type="button" class="hub-card local-card" data-modal="identity">
-            <span class="hub-badge local">DOCKER · :54323</span>
+          <button type="button" class="hub-card info-card" data-modal="identity">
+            <span class="hub-badge sol">SOLUCIÓN IA</span>
             <strong>Digital Identity 360</strong>
-            <small>Abrir Supabase Studio y carpetas →</small>
+            <small>Identidad y tarjeta digital inteligente →</small>
           </button>
 
-          <button type="button" class="hub-card local-card" data-modal="lounge">
-            <span class="hub-badge local">DOCKER · :9001</span>
-            <strong>Ebook Pro, Penpot &amp; Cursos</strong>
-            <small>Abrir Penpot y carpetas →</small>
+          <button type="button" class="hub-card info-card" data-modal="lounge">
+            <span class="hub-badge sol">SOLUCIÓN IA</span>
+            <strong>Ebook Pro &amp; Formación</strong>
+            <small>Guías ejecutivas, talleres y diseño →</small>
           </button>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Local / Docker Project Detail Modal -->
+  <!-- Public Solution Showcase Modal -->
   <div class="modal-backdrop" id="projModal" role="dialog" aria-modal="true" hidden>
     <div class="modal-panel">
       <button type="button" class="modal-close" id="closeProjModal" aria-label="Cerrar">×</button>
-      <span class="ins-tag" id="pmBadge">LOCAL · DOCKER</span>
-      <h3 id="pmTitle">Proyecto</h3>
+      <span class="ins-tag" id="pmBadge">SOLUCIÓN IA</span>
+      <h3 id="pmTitle">Solución</h3>
       <p id="pmDesc"></p>
+      <ul class="pm-features" id="pmFeatures"></ul>
       <div class="pm-links" id="pmLinks"></div>
-      <div class="pm-list" id="pmPaths"></div>
       <div class="pm-note" id="pmNote"></div>
     </div>
   </div>
