@@ -1,6 +1,8 @@
 // Deep Core Tech — Public Interactive 3D AI Agent Office (LinkedIn Showcase)
 const SIMULATORS_URL = 'https://gemini.google.com/share/300099af0029?skid=6edef762-f871-4094-a4b6-d38bb975ea3b';
 
+const ESTRATEGIA_360_URL = 'https://estrategia-ia-360-deepcore.etcheverryglezgabo.workers.dev';
+
 const ROOMS = [
   {
     id: 'eduia360',
@@ -151,6 +153,26 @@ const ROOMS = [
     ],
     liveLinks: [
       { label: 'Abrir Simuladores IA →', href: SIMULATORS_URL },
+    ],
+  },
+  {
+    id: 'estrategia360',
+    name: 'Estrategia IA 360°',
+    sub: 'Diagnóstico · Leyes MX/LATAM · ROI',
+    img: 'assets/areas/jarvis-aios-360.png',
+    accent: '#06b6d4',
+    badge: '● EN VIVO · IA',
+    badgeCls: 'live',
+    url: ESTRATEGIA_360_URL,
+    desc: 'App multiagentes independiente para evaluar rentabilidad, cumplimiento normativo (MX y LATAM), anonimización automática de datos sensibles (PII) y hoja de ruta de 12 meses con NVIDIA Nemotron + RAG.',
+    features: [
+      'Diagnóstico con semáforo e ingesta de archivos (.txt, .csv, .json, .md, .xml)',
+      'Anonimización automática PII (correo, RFC, CURP, CLABE, tarjetas, teléfono)',
+      'RAG normativo MX/LATAM (LFPDPPP, CNBV, CONDUSEF, LGPD, Ley 1581, NIF S1/S2)',
+      'ROI en 3 escenarios, cola de aprobación humana (HITL) y exportación MD/PDF',
+    ],
+    liveLinks: [
+      { label: 'Abrir Estrategia IA 360° →', href: ESTRATEGIA_360_URL },
     ],
   },
 ];
@@ -373,7 +395,7 @@ workModeBtn.addEventListener('click', () => {
   coffeeMode = false;
   workModeBtn.classList.add('is-active');
   coffeeBtn.classList.remove('is-active');
-  liveLog.textContent = '● 6 agentes activos en 9 áreas';
+  liveLog.textContent = '● 6 agentes activos en 10 áreas';
   renderSidebar();
   renderRooms();
 });
